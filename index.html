@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ZPOS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+/* ============================================================
+   ZPOS v4 — mobile-first, clean & professional (Teal Klasik)
+   Base = ponsel (~360px). Tablet/desktop via min-width.
+   ============================================================ */
+*{box-sizing:border-box}
+:root{--teal:#0f766e;--teal2:#14b8a6;--teal-d:#0b5e57;--teal-soft:#f0fdfa;--gold:#b45309;--ink:#0f172a;--muted:#64748b;--line:#e6ebf0;--bg:#f4f6f8;--card:#fff;--red:#dc2626;--green:#16a34a}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:78px;font-size:15px;line-height:1.45}
+h3{font-size:16px;margin:0 0 10px}
+h4{font-size:15px;margin:14px 0 8px}
+p{margin:0 0 8px}
+
+/* --- Header (teal gradient, seperti mockup) --- */
+header{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px}
+header b{font-size:17px}
+header small{opacity:.92;font-size:12px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-z{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex:none}
+.brand-name{line-height:1.15;white-space:nowrap}
+.burger{background:rgba(255,255,255,.18);color:#fff;border:0;font-size:20px;line-height:1;padding:8px 11px;border-radius:10px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.18);color:#fff;border:0;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;position:relative}
+.hbtn svg{width:22px;height:22px;display:block}
+.burger svg{width:22px;height:22px;display:block}
+.modebadge{background:rgba(255,255,255,.22);font-size:12px;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.bell-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* --- Halaman daftar / detail (form tersembunyi sampai dibuka) --- */
+.form-view{display:none}
+/* Daftar produk ala Griyo */
+.countbar{background:var(--teal);color:#fff;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}
+.plist{border-top:1px solid var(--line)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.prow:active{background:#f8fafc}
+.prow .pinfo b{font-size:16px;display:block}
+.prow .pinfo span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.prow .pharga{text-align:right;flex:none}
+.prow .pharga b{color:#0f766e;font-size:17px;display:block}
+.prow .pharga span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+/* --- Baris total produk (v4-34): selebar tabel produk --- */
+.tambah-row>.primary{flex:1}
+.tambah-row>.secondary{flex:none}
+.totalbar{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:9px 12px;display:flex;margin-bottom:10px}
+.totalbar>div{flex:1;text-align:center;min-width:0}
+.totalbar>div+div{border-left:1px solid #ccfbf1}
+.totalbar span{display:block;font-size:12px;color:var(--muted)}
+.totalbar b{display:block;font-size:14px;margin-top:2px;white-space:nowrap}
+.totalbar .lab b{color:#0f766e}
+/* --- Panel dropdown (v4-34): menu Lainnya + filter grup --- */
+.dropdown-panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);margin-top:8px;max-height:260px;overflow-y:auto}
+.dropdown-panel .drop-item{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.dropdown-panel .drop-item:last-child{border-bottom:0}
+.dropdown-panel .drop-item:active{background:#f8fafc}
+.dropdown-panel .drop-item.aktif{color:#0f766e;font-weight:700}
+/* --- Modal scan barcode (v4-34) --- */
+#scanReader{width:100%;min-height:220px;background:#0f172a;border-radius:12px;overflow:hidden}
+#scanReader video{width:100%!important;height:auto!important}
+/* Baris isian detail ala Griyo */
+.frow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.frow .fic{font-size:20px;width:28px;text-align:center;flex:none;padding-top:26px}
+.frow .fic svg{width:20px;height:20px;vertical-align:-4px}
+.frow .fcol{flex:1;min-width:0}
+.frow .fcol label{display:block;font-size:13px;color:var(--muted);margin:0 0 2px}
+.frow .fcol input,.frow .fcol select{margin:2px 0}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.frow2 .fcol label{display:block;font-size:13px;color:var(--muted);margin:0 0 2px}
+.frow2 .fcol input{margin:2px 0}
+.checkrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.checkrow input{width:auto;margin:0}
+/* Gambar produk di halaman detail */
+.gambar-box{width:150px;height:150px;border:1.5px solid #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#94a3b8;margin:6px auto;overflow:hidden;background:#f8fafc}
+.gambar-box svg{width:48px;height:48px;color:#0f766e;display:block}
+/* --- Popup konfirmasi (modal di dalam aplikasi) --- */
+.konfirm-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 12px 40px rgba(15,23,42,.28)}
+.konfirm-judul{font-weight:700;font-size:17px;margin-bottom:8px}
+.konfirm-pesan{font-size:14px;color:#444;line-height:1.55}
+.konfirm-tombol{display:flex;gap:10px;margin-top:18px}
+.konfirm-tombol button{flex:1;padding:12px}
+/* --- Kartu dashboard profesional (v4-41): peringkat 1–5 + target --- */
+.rank-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.rank-row:last-child{border-bottom:0}
+.rank-badge{flex:none;width:26px;height:26px;border-radius:50%;background:#e2e8f0;color:#475569;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rank-badge.rank-1{background:#0f766e;color:#fff}
+.rank-nama{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rank-nilai{flex:none;text-align:right;font-size:13px;color:#475569;white-space:nowrap}
+.rank-nilai b{color:#0f766e}
+.rank-kosong{font-size:14px;color:#64748b}
+.target-angka{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:#334155}
+.target-persen{font-size:20px;color:#0f766e}
+.target-bar{background:#e2e8f0;height:12px;border-radius:999px;overflow:hidden;margin-top:10px}
+.target-isi{background:#0f766e;height:12px;border-radius:999px}
+.target-sisa{font-size:13px;color:#64748b;margin-top:8px}
+/* --- Popup notif (toast modern) --- */
+#errBar{display:none;position:fixed;top:60px;left:0;right:0;z-index:80;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;max-width:480px;margin:0 auto 8px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px;animation:toastMasuk .25s ease}
+.toast.sukses{border-left-color:#16a34a}
+.toast.error{border-left-color:#dc2626}
+.toast.keluar{opacity:0;transform:translateY(-6px);transition:all .3s ease}
+.t-ic{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;background:var(--teal)}
+.toast.sukses .t-ic{background:#16a34a}
+.toast.error .t-ic{background:#dc2626}
+.t-body{flex:1;min-width:0}
+.t-body b{display:block;font-size:14px}
+.t-body span{display:block;font-size:13px;color:var(--muted);margin-top:1px;word-break:break-word}
+.t-x{background:transparent;border:0;color:#94a3b8;font-size:15px;cursor:pointer;padding:2px 6px;flex:none}
+@keyframes toastMasuk{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* --- Kartu peringatan keluar (v4-37): modal putih + ikon merah + latar redup --- */
+#keluarCard{display:none;position:fixed;inset:0;z-index:120;pointer-events:none;align-items:center;justify-content:center;padding:0 24px;background:rgba(15,23,42,.45)}
+.keluar-card{background:#fff;color:#111827;border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.35);padding:22px 22px 20px;max-width:340px;text-align:center;animation:toastMasuk .25s ease}
+.keluar-ikon{width:56px;height:56px;margin:0 auto 12px;color:#dc2626}
+.keluar-ikon svg{width:100%;height:100%;display:block}
+.keluar-judul{font-size:19px;font-weight:800;color:#111827;margin:0 0 6px}
+.keluar-pesan{font-size:14px;color:#64748b;line-height:1.5;margin:0}
+/* --- Panel notifikasi (lonceng) --- */
+.notif-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.22);padding:12px;max-height:70vh;overflow-y:auto}
+.notif-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.notif-head b{font-size:15px}
+.notif-item{display:flex;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+.notif-item b{display:block;font-size:14px}
+.notif-item span{display:block;font-size:13px;color:var(--muted)}
+.notif-ic{font-size:18px;flex:none}
+.notif-ic svg{width:18px;height:18px}
+.notif-head b svg{width:18px;height:18px;vertical-align:-3px}
+.notif-kosong{color:var(--muted);font-size:14px;text-align:center;padding:18px 0}
+
+/* --- Drawer --- */
+/* Backdrop modal: menutupi layar saat drawer terbuka; ketuk area gelap
+   untuk menutup drawer (closeDrawer). Pintasan dashboard memang tidak
+   bisa diklik selama drawer terbuka — tutup dulu lewat tombol menu atau
+   ketuk area gelap. Drawer juga tertutup saat berpindah menu lewat show(). */
+#drawerBackdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40}
+nav#nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,85vw);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;z-index:50;box-shadow:0 0 24px rgba(15,23,42,.18)}
+nav#nav.open{transform:none}
+.drawer-head{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:18px 16px 14px;display:flex;align-items:center;gap:12px}
+.drawer-head .zmark{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.drawer-head b{font-size:20px;display:block;line-height:1.1}
+.drawer-head .hbtn{margin-left:auto}
+.zmark{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.drawer-store{margin:12px 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc;font-size:14px;display:flex;gap:10px;align-items:center}
+.drawer-store .store-ic{width:42px;height:42px;border-radius:12px;background:#ccfbf1;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.drawer-store .store-ic svg{width:22px;height:22px;display:block}
+.drawer-store b{display:block;font-size:15px}
+.drawer-store small{color:var(--muted);display:block}
+.drawer-ver{text-align:center;color:var(--muted);font-size:12px;padding:4px 14px 14px}
+.navgroup{padding:12px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#64748b;text-transform:uppercase}
+button.menu + .navgroup{border-top:1px solid var(--line);margin-top:8px}
+nav#nav button.menu{white-space:nowrap;border:1px solid transparent;background:transparent;padding:11px 14px;border-radius:10px;cursor:pointer;text-align:left;font-size:15px;width:calc(100% - 16px);margin:1px 8px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+nav#nav button.menu svg{width:20px;height:20px;display:block;flex:none}
+nav#nav button.menu[data-sec]::after{content:'›';margin-left:auto;color:#94a3b8;font-size:18px}
+nav#nav button.menu.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+nav#nav button.menu.active::after{color:#fff}
+.drawer-foot{margin-top:auto;padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.drawer-foot .ok{color:var(--teal);font-weight:600}
+.drawer-foot .foot-btns{display:flex;gap:8px;margin-top:8px}
+.drawer-store{cursor:pointer}
+.opsi-lain{margin:10px 0}
+.opsi-lain summary{cursor:pointer;font-weight:600;color:var(--teal);padding:10px 0;min-height:44px;display:flex;align-items:center}
+.banner-belum-lunas{background:#dbeafe;color:#1e40af;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+body.katalog-publik header,body.katalog-publik nav#nav,body.katalog-publik #bottomNav,body.katalog-publik #drawerBackdrop{display:none!important}
+body.katalog-publik{padding-bottom:12px}
+
+/* --- Layout umum --- */
+main{max-width:1100px;margin:0 auto;padding:12px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h3{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat b{font-size:20px;display:block;color:var(--teal)} .stat span{color:var(--muted);font-size:12px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:12px;margin:5px 0;font-size:16px;background:#fff;color:var(--ink)}
+label{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+label input,label select{margin-top:4px}
+button{font-family:inherit}
+button.primary{background:var(--teal);color:#fff;border:0;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
+button.secondary{background:#eef2f6;border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--ink)}
+button.danger{background:var(--red);color:#fff;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-file{display:inline-block;padding:9px 14px;border-radius:10px;cursor:pointer;background:var(--teal);color:#fff;font-size:14px}
+.btn-file input{display:none}
+.file-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.file-nama{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* --- Hero (salam) + kartu penjualan --- */
+.hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:0 0 20px 20px;padding:12px 16px;margin:-12px -12px 12px}
+.hero-sub{margin:0;opacity:.92;font-size:15px}
+.sale-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sale-label{font-size:13px;color:var(--muted)}
+.sale-big{font-size:28px;font-weight:800;color:var(--ink);line-height:1.15}
+.sale-vs{font-size:13px;color:var(--green);font-weight:600}
+.sale-vs.down{color:var(--red)}
+.sale-ic{width:46px;height:46px;border-radius:14px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.sale-ic svg{width:22px;height:22px;display:block}
+
+/* --- Tile statistik --- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.tile-ic{font-size:19px;display:block;margin-bottom:2px}
+.tile-ic svg{width:20px;height:20px;display:block;margin:0 auto}
+.tile span{font-size:12px;color:var(--muted);display:block;line-height:1.2}
+.tile b{font-size:17px;display:block;color:var(--teal);margin-top:2px}
+
+/* --- Grafik 7 hari --- */
+.chart-wrap{display:flex;gap:6px}
+.chart-y{display:flex;flex-direction:column;justify-content:space-between;height:120px;font-size:10px;color:var(--muted);text-align:right;padding:2px 0 16px;flex:none;width:26px}
+.chartbar{flex:1;display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:8px}
+.chartcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chartcol .bar{width:72%;background:linear-gradient(180deg,#14b8a6,#0f766e);border-radius:6px 6px 0 0;min-height:3px}
+.chartcol small{font-size:10px;color:var(--muted)}
+
+/* --- Jalan pintas (13 tombol) --- */
+.shortcut-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.shortcut-grid button{width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shortcut-grid button svg{width:20px;height:20px;vertical-align:-4px}
+
+/* --- Kasir --- */
+.kasir-head{display:flex;align-items:center;gap:8px}
+.kasir-head h3{margin:0;flex:1}
+.kasir-head .burger{background:#eef2f6;color:var(--ink)}
+.pillrow{display:flex;gap:8px;margin:12px 0 10px}
+.pill{flex:1;padding:11px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:600;text-align:center;font-size:14px;color:var(--ink)}
+.pill svg{width:16px;height:16px;vertical-align:-3px}
+.secondary svg{width:16px;height:16px;vertical-align:-2px}
+.danger svg{width:16px;height:16px;vertical-align:-2px}
+.primary svg{width:17px;height:17px;vertical-align:-3px}
+.btn-file svg{width:16px;height:16px;vertical-align:-2px}
+.pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.searchbar{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:0 6px 0 12px}
+.searchbar .sic{font-size:16px;color:var(--muted);flex:none}
+.searchbar .sic svg{width:18px;height:18px;display:block}
+.searchbar input{border:0;margin:0;padding:11px 0;flex:1;min-width:0}
+.searchbar input:focus{outline:none}
+.searchbar button{flex:none}
+.prod-list{display:flex;flex-direction:column;gap:8px}
+.prod-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.prod-row b{font-size:15px}
+.prod-row small{color:var(--muted);font-size:12px}
+.prod-row small.red{color:var(--red);font-weight:600}
+.prod-row small.price{color:var(--teal);font-weight:700;font-size:13px}
+.prod-thumb{width:52px;height:52px;border-radius:12px;background:#ccfbf1;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;overflow:hidden}
+.prod-thumb svg{width:20px;height:20px}
+.prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.kat-thumb{width:28px;height:28px;object-fit:cover;border-radius:6px;vertical-align:middle}
+.qty-add{width:46px;height:46px;font-size:26px;line-height:1;border-radius:12px;border:2px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer;flex:none}
+.qty-ctl{display:flex;align-items:center;gap:6px;flex:none}
+.qty-ctl button{width:44px;height:44px;font-size:20px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:var(--teal)}
+.qty-badge{background:var(--teal);color:#fff;min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:10px;font-size:17px}
+.cart-bar{position:sticky;bottom:72px;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:14px 16px;font-size:16px;cursor:pointer;z-index:20;border-radius:16px;margin-top:10px;box-shadow:0 6px 18px rgba(15,118,110,.35)}
+.cart-ic{position:relative;font-size:20px}
+.cart-ic svg{width:20px;height:20px;display:block}
+.cart-badge{position:absolute;top:-9px;right:-11px;min-width:18px;height:18px;border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.cart-item:last-child{border-bottom:0}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;background:#dcfce7}
+.badge.warn{background:#fef3c7} .badge.bad{background:#fee2e2}
+/* --- Daftar Transaksi ala Griyo: kelompok per tanggal --- */
+.trx-grup{display:flex;justify-content:space-between;align-items:center;background:#e8eaed;padding:10px 14px;font-weight:700;font-size:14px;margin:12px -14px 0}
+.trx-grup:first-child{margin-top:0}
+.trx-grup-total{color:#0f766e}
+.trx-row{background:#fff;padding:12px 14px;border-bottom:1px solid #e8eaed;cursor:pointer;margin:0 -14px}
+.trx-row:active{background:#f0fdfa}
+.trx-r1,.trx-r2,.trx-r3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.trx-r1{font-size:15px}
+.trx-biru{color:#0f766e;font-size:17px}
+.trx-r2{margin-top:4px;font-size:15px}
+.trx-ringkas{color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%;text-align:right}
+.trx-r3{margin-top:4px}
+.trx-lunas{color:#137333;font-weight:700}
+.trx-hutang{color:#b45309;font-weight:700}
+.trx-rugi{color:#c5221f;font-weight:700}
+/* --- Detail Transaksi ala Griyo --- */
+.dhead{display:flex;align-items:center;gap:12px;background:#0f766e;color:#fff;padding:12px 14px;margin:-14px -14px 0;font-size:18px}
+.dhead b{flex:1}
+.dhead-btn{background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px 8px}
+.dhead-btn svg{width:17px;height:17px;vertical-align:-3px}
+.dtop{display:flex;justify-content:space-between;gap:10px;background:#f1f3f4;padding:14px;margin:0 -14px}
+.dtop-total{color:#0f766e;font-size:26px;font-weight:700}
+.dkode{display:inline-block;background:#3c4043;color:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ditems{padding:6px 0}
+.ditem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e8eaed;font-size:15px}
+.ditem-sub{color:#555;font-size:14px;margin-top:2px}
+.dtotal{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:12px 0 2px}
+.dtotal-lunas{text-align:right;color:#137333;font-weight:700;font-size:17px;padding-bottom:10px}
+.nav-arrow{width:52px;height:52px;border-radius:12px;border:1px solid #dadce0;background:#fff;font-size:26px;color:#137333;cursor:pointer}
+.nav-arrow:disabled{opacity:.35;cursor:default}
+.detail-tabs{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid #dadce0;margin:12px -14px -14px}
+.detail-tab{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--teal);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.detail-tab span{font-size:20px}
+.detail-tab span svg{width:17px;height:17px}
+.detail-tab.active{font-weight:700}
+.struk-preview{background:#000;padding:24px 12px;margin:0 -14px}
+.struk-box{font-family:monospace;white-space:pre-wrap;background:#fff;padding:16px;border:1px dashed #94a3b8;border-radius:12px;margin:0 auto;max-width:420px}
+/* --- Struk ala Griyo (layar + cetak) --- */
+.struk{font-family:Arial,Helvetica,sans-serif;color:#111;max-width:340px;margin:0 auto;position:relative}
+.struk-isi{position:relative;z-index:1}
+.struk-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+.struk-wm img{max-width:280px;max-height:280px;opacity:.13}
+.struk-nama{text-align:center;font-size:26px;font-weight:700}
+.struk-info{text-align:center;font-size:15px;color:#333}
+.struk-bar{display:flex;justify-content:space-between;font-size:15px;margin-top:10px}
+.struk-plg{font-size:15px;margin-top:2px}
+.struk-hr{border:0;border-top:1px dashed #666;margin:10px 0}
+.struk-item{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:16px}
+.struk-qty{font-size:14px;color:#333;margin-top:2px}
+.struk-tot{display:flex;justify-content:space-between;font-size:16px;padding:2px 0}
+.struk-thanks{text-align:center;font-size:16px;margin-top:14px}
+.lebih-item{display:flex;align-items:center;gap:14px;padding:14px 20px;font-size:16px;cursor:pointer;border:0;background:none;width:100%;text-align:left;color:#202124}
+.lebih-item.merah{color:#c5221f}
+.lebih-ikon{font-size:20px;width:28px;text-align:center;color:#137333}
+.lebih-ikon svg{width:20px;height:20px;vertical-align:-4px}
+.lebih-item.merah .lebih-ikon{color:#c5221f}
+.flex{display:flex;gap:10px;flex-wrap:wrap} .flex>*{flex:1;min-width:220px}
+#struk{font-family:monospace;white-space:pre-wrap;background:#fff;padding:16px;border:1px dashed #94a3b8;border-radius:12px}
+.notice{background:#fef9c3;border:1px solid #fde68a;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:14px}
+.checkrow{display:flex;gap:8px;align-items:center;font-size:14px} .checkrow input{width:auto;margin:0}
+.hr-block{margin:10px 0} .hr-title{font-size:14px;font-weight:600;margin-bottom:6px} .hr-hint{font-weight:400;color:#64748b;font-size:12px} .hr-row{display:flex;gap:6px;margin-bottom:6px;align-items:center} .hr-row input{flex:1;min-width:0;margin:0} .hr-x{flex:none}
+.pie{width:180px;height:180px;border-radius:50%;margin:10px 0}
+
+/* --- Pembayaran --- */
+.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.payopt{border:2px solid #e2e8f0;border-radius:14px;padding:13px 4px;text-align:center;cursor:pointer;font-size:13px;background:#fff;color:var(--ink)}
+.payopt-ic{font-size:22px;display:block;margin-bottom:3px}
+.payopt-ic svg{width:20px;height:20px}
+.payopt.sel{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:700}
+.tunai-row{display:flex;gap:8px;align-items:center}
+.tunai-row input{flex:1;min-width:0}
+.tunai-row button{flex:none}
+.kembali-row{background:#dcfce7;color:#166534;border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;margin:10px 0;display:flex;justify-content:space-between}
+.pay-total{text-align:center;margin:14px 0 6px}
+.pay-total .lbl{color:var(--muted);font-size:14px}
+.pay-total .amt{font-size:34px;font-weight:800;color:var(--teal);line-height:1.15}
+
+/* --- Login --- */
+.login-wrap{max-width:420px;margin:36px auto 0;text-align:center}
+.login-logo{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px}
+.login-wrap h3{font-size:19px}
+.login-wrap p{color:var(--muted);font-size:14px}
+.login-wrap button.primary{width:100%;padding:13px;font-size:16px}
+
+/* --- Bottom nav --- */
+#bottomNav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+#bottomNav button{flex:1;background:none;border:0;padding:8px 0 7px;cursor:pointer;font-size:12px;color:var(--muted)}
+#bottomNav button svg{width:22px;height:22px;display:block;margin:0 auto 2px}
+#bottomNav button.active{color:var(--teal);font-weight:700}
+body.belum-login header,body.belum-login nav#nav,body.belum-login #bottomNav,body.belum-login #drawerBackdrop{display:none!important}
+
+/* --- Dark mode --- */
+body.dark{background:#0f172a;color:#e2e8f0}
+body.dark .card,body.dark nav,body.dark .tile,body.dark .menu-item,body.dark #struk,body.dark #bottomNav,body.dark .prod-row,body.dark .payopt,body.dark .pill,body.dark .searchbar{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark nav#nav button.menu{background:transparent;color:#e2e8f0}
+body.dark nav#nav button.menu.active{background:#0f766e;color:#fff}
+body.dark input,body.dark select,body.dark textarea{background:#0f172a;color:#e2e8f0;border-color:#334155}
+body.dark button.secondary{background:#334155;color:#e2e8f0}
+body.dark th,body.dark td{border-color:#334155}
+body.dark .stat span,body.dark .prod-row small{color:#94a3b8}
+body.dark .drawer-store{background:#0f172a;border-color:#334155}
+body.dark .payopt.sel{background:#134e4a;border-color:#14b8a6;color:#5eead4}
+body.dark .pill.active{background:#0f766e;color:#fff}
+body.dark .sale-big{color:#e2e8f0}
+body.dark .cart-item{border-color:#1e293b}
+body.dark .kembali-row{background:#14532d;color:#bbf7d0}
+body.dark .qty-ctl button{background:#0f172a;border-color:#334155}
+body.dark .qty-add{background:#0f172a}
+body.dark .menu-item{background:#1e293b}
+
+/* --- Tablet & desktop --- */
+@media (min-width:640px){
+  main{padding:16px}
+  .hero{margin:-16px -16px 14px;padding:14px 20px}
+  .sale-big{font-size:32px}
+  .tiles{gap:10px}
+  .tile b{font-size:21px}
+  .shortcut-grid{grid-template-columns:repeat(3,1fr)}
+  .card{padding:16px}
+  .pay-total .amt{font-size:38px}
+}
+@media (min-width:1024px){
+  main{padding:20px}
+  .hero{margin:-20px -20px 16px}
+  .tiles{gap:12px}
+  .tile b{font-size:22px}
+  .shortcut-grid{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+@media print{header,nav,#bottomNav,.noprint{display:none!important} section{display:none} section#printArea{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><button class="burger" onclick="toggleDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class="brand-z"><img src="icon-192.png" alt="ZPOS" style="width:100%;height:100%;border-radius:10px;display:block"></span><span class="brand-name"><b id="namaTokoHead">ZPOS</b><br><small id="modeLabel">Memuat data…</small> <small id="userLabel"></small></span></div>
+  <div style="display:flex;align-items:center;gap:6px"><span class="modebadge" id="modeBadge">Mode Contoh</span><span class="modebadge" id="offlineBadge" onclick="tampilkanAntreanOffline()" title="Status sinkronisasi — ketuk untuk melihat antrean" style="cursor:pointer">Online</span><button class="hbtn" onclick="toggleNotifPanel()" aria-label="Notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="bellBadge" class="bell-badge" style="display:none">0</span></button></div>
+</header>
+<div id="errBar"></div>
+<div id="keluarCard"><div class="keluar-card"><div class="keluar-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></div><div class="keluar-judul">Keluar Aplikasi?</div><p class="keluar-pesan">Tekan kembali sekali lagi untuk keluar.</p></div></div>
+<div id="notifBackdrop" style="display:none;position:fixed;inset:0;z-index:70" onclick="toggleNotifPanel()"></div>
+<div id="notifPanel" style="display:none;position:fixed;top:58px;right:10px;z-index:71;width:min(340px,calc(100vw - 20px))"></div>
+<div id="konfirmBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95" onclick="jawabKonfirm(false)"></div>
+<div id="konfirmBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:96;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div id="konfirmJudul" class="konfirm-judul"></div><div id="konfirmPesan" class="konfirm-pesan" style="white-space:pre-line"></div><div class="konfirm-tombol"><button class="secondary" onclick="jawabKonfirm(false)">Batal</button><button id="konfirmYa" class="danger" onclick="jawabKonfirm(true)">Ya, Hapus</button></div></div></div>
+<div id="scanModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Scan Barcode</div><div id="scanReader"></div><p style="color:#64748b;font-size:13px;margin:10px 0 0">Arahkan kamera ke barcode produk. Kamera belakang dipakai.</p><div class="konfirm-tombol"><button class="secondary" onclick="tutupScanKamera()">Batal</button></div></div></div>
+<div id="salinBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90" onclick="tutupSalinProduk()"></div>
+<div id="salinModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Salin produk dari cabang lain</div><div class="konfirm-pesan" style="white-space:pre-line">Pilih cabang sumber. Data master produk disalin TANPA stok — stok di cabang ini mulai 0. Produk yang namanya sudah ada di cabang ini dilewati.</div><label style="display:block;margin-top:10px">Cabang sumber <select id="salinCabangSumber" style="width:100%" onchange="isiDaftarSalinProduk(this.value)"></select></label><div id="salinJumlah" style="font-size:13px;color:#64748b;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="secondary" style="flex:1;padding:8px" onclick="aturSemuaSalin(true)">Pilih semua</button><button class="secondary" style="flex:1;padding:8px" onclick="aturSemuaSalin(false)">Hapus semua pilihan</button></div><div id="salinDaftar" style="max-height:220px;overflow-y:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:2px 10px"></div><div class="konfirm-tombol"><button class="secondary" onclick="tutupSalinProduk()">Batal</button><button class="primary" onclick="jalankanSalinProduk()">Salin</button></div></div></div>
+<div id="infoBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90" onclick="tutupInfoModal()"></div>
+<div id="infoBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div id="infoJudul" class="konfirm-judul"></div><div id="infoPesan" class="konfirm-pesan" style="white-space:pre-line"></div><div class="konfirm-tombol"><button class="primary" onclick="tutupInfoModal()">Tutup</button></div></div></div>
+<div id="drawerBackdrop" onclick="closeDrawer()"></div>
+<nav id="nav">
+  <div class="drawer-head"><div class="zmark"><img src="icon-192.png" alt="ZPOS" style="width:100%;height:100%;border-radius:14px;display:block"></div><div><b>ZPOS</b></div><button class="hbtn" style="margin-left:auto" onclick="closeDrawer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="navgroup">Utama</div>
+  <button class="menu active" data-sec="dashboard" onclick="show('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Dashboard</button>
+  <div class="navgroup">Transaksi</div>
+  <button class="menu" data-sec="kasir" onclick="show('kasir',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Transaksi Baru</button>
+  <button class="menu" data-sec="cepat" onclick="show('cepat',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Transaksi Cepat</button>
+  <button class="menu" data-sec="daftar" onclick="show('daftar',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg> Daftar Transaksi</button>
+  <div class="navgroup">Master Data</div>
+  <button class="menu" data-sec="produk" onclick="show('produk',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg> Produk</button>
+  <button class="menu" data-sec="stok" onclick="show('stok',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg> Stok</button>
+  <button class="menu" data-sec="master" onclick="show('master',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg> Master</button>
+  <button class="menu" data-sec="katalog" onclick="show('katalog',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Katalog</button>
+  <div class="navgroup">Laporan</div>
+  <button class="menu" data-sec="laporan" onclick="show('laporan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg> Laporan</button>
+  <button class="menu" data-sec="laporbos" onclick="show('laporbos',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Lapor Bos</button>
+  <div class="navgroup">Keuangan</div>
+  <button class="menu" data-sec="pembelian" onclick="show('pembelian',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Pembelian</button>
+  <button class="menu" data-sec="pengeluaran" onclick="show('pengeluaran',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 9.5v4M10.2 11.8L12 13.5l1.8-1.7"/></svg> Pengeluaran</button>
+  <button class="menu" data-sec="aruskas" onclick="show('aruskas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Arus Kas</button>
+  <button class="menu" data-sec="utang" onclick="show('utang',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg> Utang</button>
+  <div class="navgroup">Lainnya</div>
+  <button class="menu" data-sec="pelanggan" onclick="show('pelanggan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Pelanggan &amp; Piutang</button>
+  <button class="menu" id="menuMeja" data-sec="meja" onclick="show('meja',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg> Meja &amp; Dapur</button>
+  <button class="menu" data-sec="promo" onclick="show('promo',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> Promo &amp; Member</button>
+  <button class="menu" data-sec="pengguna" onclick="show('pengguna',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Pengguna &amp; Peran</button>
+  <button class="menu" data-sec="pengaturan" onclick="show('pengaturan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Pengaturan</button>
+  <button class="menu" onclick="tampilInfoModal('Bantuan', 'ZPOS v4-45\nBantuan: lihat PANDUAN di folder proyek atau hubungi pemilik toko.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Bantuan</button>
+  <button class="menu" onclick="tampilInfoModal('Tentang', 'ZPOS v4-45\nSistem Informasi &amp; Kasir Toko.\nDibangun untuk Bos — Mahdi.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Tentang</button>
+  <div class="drawer-foot"><div id="drawerSync">Mode Contoh</div><div class="foot-btns"><button class="secondary" onclick="muatUlangManual()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Muat Ulang</button><button class="secondary" onclick="logout()">Keluar</button></div></div>
+  <div class="drawer-store" onclick="bukaProfilToko()"><span class="store-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b id="namaTokoDrawer">ZPOS</b><small id="drawerStoreRole">Kasir • v4-45</small></span><span style="margin-left:auto;color:#94a3b8;font-size:18px">›</span></div>
+  <div class="drawer-ver">ZPOS Kasir • v4-45</div>
+</nav>
+<main>
+<div id="loading" style="position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:42px;height:42px;display:block"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><b style="font-size:18px">ZPOS</b><span style="color:#64748b;font-size:14px">Memuat data…</span></div>
+<div id="loginBox" class="card login-wrap" style="display:none"><div class="login-logo"><img src="icon-192.png" alt="ZPOS" style="width:100%;height:100%;border-radius:20px;display:block"></div><h3>Masuk — ZPOS</h3><p>Masuk dengan akun toko (email + kata sandi). Akun dibuat di dashboard Supabase oleh pemilik toko.</p><p id="loginOfflineNote" style="display:none;color:#b45309">Perangkat sedang offline dan belum ada sesi login tersimpan — sambungkan internet untuk masuk pertama kali.</p><div class="flex"><input id="loginEmail" type="email" placeholder="Email" autocomplete="username"><input id="loginKataSandi" type="password" placeholder="Kata sandi" autocomplete="current-password"></div><button class="primary" onclick="doLogin()">Masuk</button></div>
+<div id="offlineAwal" class="card" style="display:none;max-width:420px;margin:40px auto;text-align:center"><h3>Butuh internet untuk pertama kali</h3><p>Aplikasi belum pernah dibuka saat online di perangkat ini, jadi belum ada salinan data. Sambungkan internet, buka aplikasi sekali — setelah itu kasir tetap bisa dipakai saat offline.</p><button class="primary" onclick="loadData()">Coba lagi</button></div>
+<div id="antreanBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90" onclick="tutupAntreanOffline()"></div>
+<div id="antreanBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(380px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Antrean Sinkronisasi</div><div id="antreanIsi" class="konfirm-pesan" style="white-space:pre-line"></div><div class="konfirm-tombol"><button class="secondary" onclick="tutupAntreanOffline()">Tutup</button><button id="antreanCobaLagi" class="primary" onclick="cobaLagiSemuaOffline()">Coba lagi semua</button></div></div></div>
+
+<section id="dashboard" class="active">
+  <div class="hero"><p class="hero-sub" id="heroUser">Halo — selamat berjualan hari ini.</p>
+  </div>
+  <div class="card sale-card"><div><span class="sale-label">Penjualan Hari Ini</span><div class="sale-big" id="heroOmzet">Rp0</div><div class="sale-vs" id="heroOmzetVs">—</div></div><div class="sale-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div></div>
+  <div class="tiles" id="statTiles"></div>
+  <div class="card"><h3>Menu</h3><div id="menuKelompok"></div></div>
+  <div class="card"><h3>Grafik Penjualan 7 Hari Terakhir</h3><div class="chart-wrap"><div class="chart-y" id="chartY"></div><div id="chart7" style="flex:1;min-width:0"></div></div><div id="analitikBox" style="font-size:13px;color:#64748b;margin-top:8px"></div></div>
+  <div class="card" id="cardPemilik"><h3>Dashboard Pemilik — Per Cabang</h3><label>Pilih cabang <select id="cabangPilih" onchange="gantiCabangDashboard()"></select></label><div id="perCabangBox" style="margin-top:10px"></div></div>
+  <div class="grid" id="stats"></div>
+  <div class="card"><h3>Produk Terlaris</h3><div id="terlaris"></div></div>
+  <div class="card"><h3>Pelanggan Teratas</h3><div id="pelangganTop"></div></div>
+  <div class="card" id="cardTarget"><h3>Target Harian</h3><div id="targetBox"></div></div>
+  <div class="card" id="cardStokTipis"><h3>Stok Menipis <span class="badge warn" id="stokTipisBadge" style="display:none"></span></h3><div id="stokTipis"></div></div>
+  <div class="card"><h3>Peringatan Kedaluwarsa (≤ 7 hari / sudah lewat)</h3><div id="kedaluwarsaBox"></div></div>
+</section>
+
+<section id="kasir">
+  <div id="kasirLangkah1">
+  <div class="card" style="margin-bottom:10px"><div class="kasir-head"><h3>Transaksi Baru</h3><button class="secondary" onclick="go('pengaturan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <div class="pillrow" style="margin-top:12px"><button class="pill active" id="pillReguler" onclick="setModeKasir('reguler')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Reguler</button><button class="pill" id="pillCepat" onclick="setModeKasir('cepat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Cepat</button></div>
+    <div class="searchbar"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span><input id="cariProduk" placeholder="Cari produk / scan barcode (nama / kode / barcode)" oninput="renderProdukKasir()" onkeydown="if(event.key==='Enter'){scanBarcode()}"><button class="secondary" onclick="bukaScanKamera('kasir')" title="Scan barcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button></div>
+  </div>
+  <div id="kasirReguler">
+    <div class="card"><div class="prod-list" id="produkKasir" style="margin-top:4px"></div></div>
+  </div>
+  <div id="kasirCepat" style="display:none">
+    <div class="card"><h3>Template Transaksi Cepat</h3><div id="cepatListKasir"></div></div>
+  </div>
+  <div id="cartBar" class="cart-bar noprint" onclick="langkahKasir(2)" style="display:none"><span class="cart-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><b id="cartBarCount" class="cart-badge">0</b></span><span id="cartBarTotal" style="font-weight:700">0 item | Rp0</span><span>›</span></div>
+  </div>
+  <div id="kasirLangkah2" style="display:none">
+  <div class="card" id="keranjangCard"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Keranjang</h3></div>
+    <label>Pelanggan <select id="kasirPelanggan" onchange="pelangganDipilih()"></select></label>
+    <div id="kasirPelangganInfo" style="font-size:13px;color:#64748b"></div>
+    <label id="kasirMejaWrap">Meja (bila mode meja aktif) <select id="kasirMeja"><option value="">— Tanpa meja —</option></select></label>
+    <input type="hidden" id="kasirStatus" value="Selesai">
+    <select id="kasirMetode" style="display:none"></select>
+    <div id="cart"></div>
+    <details class="opsi-lain"><summary>Opsi lainnya</summary>
+    <div class="flex"><label>Jenis Diskon Total <select id="kasirDiskonJenis" onchange="diskonJenisGanti()"><option value="nominal">Nominal (Rp)</option><option value="persen">Persen (%)</option></select></label><label>Diskon Total <input id="kasirDiskon" type="text" inputmode="decimal" value="0" oninput="formatDiskonInput()"></label></div>
+    <label>Ongkir (Rp, field sendiri — tidak kena diskon/pajak) <input id="kasirOngkir" type="text" inputmode="decimal" value="0" oninput="formatUangInput(this);renderCart()"></label>
+    <label>Catatan Struk (tampil di struk) <input id="kasirCatatanStruk" placeholder="Contoh: tanpa gula"></label>
+    <label>Catatan Internal (tidak tampil di struk) <input id="kasirCatatanInternal" placeholder="Catatan internal kasir"></label>
+    </details>
+    <input type="hidden" id="kasirBayar" value="">
+    <div id="promoBox" style="font-size:13px;color:#0f766e;margin:6px 0"></div>
+    <div id="poinBox" style="font-size:13px;margin:6px 0"></div>
+    <div id="cartTotal" style="font-weight:700;margin:10px 0"></div>
+    <div class="flex noprint"><button class="primary" id="btnSimpanTrx" onclick="goCheckout()" style="flex:1;padding:14px;font-size:17px">KE PEMBAYARAN ›</button></div>
+    <div class="flex noprint"><button class="secondary" onclick="tukarPoin()">Tukar Poin</button><button class="secondary" onclick="simpanCepatDariKasir()">Simpan sbg Template</button><button class="secondary" onclick="parkirTransaksi()">Parkir (Tertunda)</button><button class="secondary" onclick="tanyaKosongkanCart()">Kosongkan</button></div>
+    <div id="struk" style="margin-top:12px;display:none"></div>
+    <div class="flex noprint" style="margin-top:10px"><button class="secondary" onclick="go('pengaturan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Pengaturan Struk</button><button class="secondary" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Cetak Struk</button><button class="secondary" onclick="kirimWAGambar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Kirim Struk via WhatsApp (Gambar)</button></div>
+  </div>
+  </div>
+</section>
+
+<section id="bayar">
+  <div class="card"><div style="display:flex;align-items:center;gap:8px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Pembayaran</h3></div>
+    <div class="pay-total"><div class="lbl">Total Belanja</div><div class="amt" id="bayarTotal">Rp0</div></div>
+    <div id="bayarRincian" style="font-size:15px"></div>
+    <h4>Metode Pembayaran</h4><div class="paygrid" id="bayarMetodeGrid"></div>
+    <label style="margin-top:12px">Uang Tunai (Rp)</label>
+    <div class="tunai-row"><input id="bayarTunai" type="text" inputmode="decimal" value="" oninput="formatUangInput(this);bayarTunaiInput()" placeholder="0"><button class="secondary" onclick="document.getElementById('bayarTunai').value='';bayarTunaiInput()" title="Hapus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div id="bayarKembalian" class="kembali-row"><span>Kembalian</span><span id="bayarKembalianVal">Rp0</span></div>
+    <div id="bayarSisa" class="kembali-row" style="display:none"><span>Sisa (belum dibayar)</span><span id="bayarSisaVal">Rp0</span></div>
+    <button class="primary" id="btnSelesai" style="width:100%;font-size:18px;padding:14px" onclick="simpanTransaksi()">✓ Selesai</button>
+  </div>
+</section>
+
+<section id="cepat">
+<div class="card"><h3>Transaksi Cepat — Template Keranjang</h3><div id="cepatList"></div></div>
+<div class="card"><h3>Transaksi Tertunda (Parkir)</h3><div id="tertundaList"></div></div>
+</section>
+
+<section id="daftar">
+<div class="card"><h3>Daftar Transaksi</h3><div class="flex"><input id="trxCari" placeholder="Cari ID / pelanggan / produk…" oninput="renderTrx()"><label style="display:flex;align-items:center;gap:4px;font-size:13px;color:#64748b">Dari <input id="trxDari" type="date" onchange="renderTrx()"></label><label style="display:flex;align-items:center;gap:4px;font-size:13px;color:#64748b">Sampai <input id="trxSampai" type="date" onchange="renderTrx()"></label></div><div id="trxTable" style="margin-top:10px"></div></div>
+</section>
+
+<section id="detailTrx">
+<div class="card"><div id="detailTrxBody"></div></div>
+</section>
+
+<div id="lebihBackdrop" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60" onclick="tutupLebih()"></div>
+<div id="lebihSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 24px rgba(15,23,42,.2);padding:8px 0 20px;max-width:640px;margin:0 auto">
+  <div style="text-align:right;padding:0 8px"><button class="danger" style="border-radius:8px;padding:6px 12px" onclick="tutupLebih()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div id="lebihItems"></div>
+</div>
+
+<section id="produk">
+<div class="card form-view" id="formProdukTambah">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0" >Tambah Produk</h3></div>
+<input id="ptId" type="hidden"><input id="ptGambar" type="hidden">
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span><div class="fcol"><label>Nama</label><input id="ptNama" placeholder="Nama produk *"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><div class="fcol"><label>Harga Pokok</label><input id="ptModal" type="text" inputmode="decimal" placeholder="0" oninput="formatUangInput(this);hitungLabaProduk('pt')"></div></div>
+<div class="frow2">
+<div class="fcol"><label>Harga Jual</label><input id="ptJual" type="text" inputmode="decimal" placeholder="0" oninput="formatUangInput(this);hitungLabaProduk('pt')"></div>
+<div class="fcol"><label>Laba</label><div id="ptLaba" style="padding:11px 12px;font-weight:700">Rp0</div></div>
+</div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg></span><div class="fcol"><label>Stok</label><input id="ptStok" type="number" placeholder="0"></div></div>
+<label class="checkrow"><input id="ptTidakStok" type="checkbox"> Tidak termasuk produk stok</label>
+<label class="checkrow"><input id="ptHargaGanti" type="checkbox" checked> Harga bisa diganti ketika transaksi</label>
+<label class="checkrow"><input id="ptTampilKatalog" type="checkbox" checked> Tampilkan di katalog</label>
+<h4 style="margin:14px 0 4px;text-align:center">Gambar Produk</h4>
+<div class="gambar-box" id="ptGambarBox"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+<img id="ptGambarPreview" alt="Gambar produk" style="display:none;width:150px;height:150px;object-fit:cover;border-radius:12px;border:1.5px solid #cbd5e1;margin:6px auto">
+<div style="display:flex;gap:8px;justify-content:center"><label class="btn-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Pilih Gambar<input id="ptGambarFile" type="file" accept="image/*" style="display:none" onchange="pilihGambarProduk(this, 'pt')"></label><button class="danger" id="ptGambarHapusBtn" style="display:none" onclick="hapusGambarProduk('pt')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Hapus</button></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div class="fcol"><label>Keterangan untuk katalog</label><input id="ptKet" placeholder="Keterangan"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span><div class="fcol"><label>Kategori</label><input id="ptKategori" placeholder="Kategori (Minuman / Makanan / Jasa)"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.2 3.9A2 2 0 0 0 7.52 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><div class="fcol"><label>Grup produk</label><input id="ptGrup" placeholder="Grup produk"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg></span><div class="fcol"><label>SKU / Barcode</label><input id="ptSKU" placeholder="SKU / Barcode"></div><button type="button" class="primary" style="flex:none;align-self:flex-end;padding:10px 14px" onclick="bukaScanKamera('form')" title="Scan barcode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Scan</button></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><div class="fcol"><label>Satuan</label><input id="ptSatuan" placeholder="Satuan (pcs / kg / porsi)" value="pcs"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><div class="fcol"><label>Stok minimum (peringatan)</label><input id="ptStokMin" type="number" placeholder="5" value="5"></div></div>
+<div class="hr-block"><div class="hr-title">Harga Lain <span class="hr-hint">mis. harga grosir — pilih di kasir lewat tombol "Harga Lain"</span></div><div id="ptHargaLain" class="hr-editor" data-kolom="label,harga"><button type="button" class="secondary" onclick="tambahBarisHarga('ptHargaLain')">+ Tambah Harga Lain</button></div></div>
+<div class="hr-block"><div class="hr-title">Harga Jumlah (multi-tingkat) <span class="hr-hint">mis. beli ≥ 12 harganya berubah otomatis di kasir</span></div><div id="ptHargaJumlah" class="hr-editor" data-kolom="minQty,harga"><button type="button" class="secondary" onclick="tambahBarisHarga('ptHargaJumlah')">+ Tambah Tingkat Harga</button></div></div>
+<div class="hr-block"><div class="hr-title">Satuan Varian <span class="hr-hint">mis. "lsn" isi 12 — pilih di kasir lewat tombol "Varian"</span></div><div id="ptVarian" class="hr-editor" data-kolom="label,isi,harga"><button type="button" class="secondary" onclick="tambahBarisHarga('ptVarian')">+ Tambah Varian</button></div></div>
+<button class="primary" style="width:100%;padding:14px;margin-top:12px;font-size:16px" onclick="simpanProdukTambah()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> SIMPAN</button>
+</div>
+<div class="card form-view" id="formProdukEdit">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0" >Edit Produk</h3></div>
+<input id="peId" type="hidden"><input id="peGambar" type="hidden">
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span><div class="fcol"><label>Nama</label><input id="peNama" placeholder="Nama produk *"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><div class="fcol"><label>Harga Pokok</label><input id="peModal" type="text" inputmode="decimal" placeholder="0" oninput="formatUangInput(this);hitungLabaProduk('pe')"></div></div>
+<div class="frow2">
+<div class="fcol"><label>Harga Jual</label><input id="peJual" type="text" inputmode="decimal" placeholder="0" oninput="formatUangInput(this);hitungLabaProduk('pe')"></div>
+<div class="fcol"><label>Laba</label><div id="peLaba" style="padding:11px 12px;font-weight:700">Rp0</div></div>
+</div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg></span><div class="fcol"><label>Stok</label><input id="peStok" type="number" placeholder="0"></div></div>
+<label class="checkrow"><input id="peTidakStok" type="checkbox"> Tidak termasuk produk stok</label>
+<label class="checkrow"><input id="peHargaGanti" type="checkbox" checked> Harga bisa diganti ketika transaksi</label>
+<label class="checkrow"><input id="peTampilKatalog" type="checkbox" checked> Tampilkan di katalog</label>
+<h4 style="margin:14px 0 4px;text-align:center">Gambar Produk</h4>
+<div class="gambar-box" id="peGambarBox"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+<img id="peGambarPreview" alt="Gambar produk" style="display:none;width:150px;height:150px;object-fit:cover;border-radius:12px;border:1.5px solid #cbd5e1;margin:6px auto">
+<div style="display:flex;gap:8px;justify-content:center"><label class="btn-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Pilih Gambar<input id="peGambarFile" type="file" accept="image/*" style="display:none" onchange="pilihGambarProduk(this, 'pe')"></label><button class="danger" id="peGambarHapusBtn" style="display:none" onclick="hapusGambarProduk('pe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Hapus</button></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div class="fcol"><label>Keterangan untuk katalog</label><input id="peKet" placeholder="Keterangan"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span><div class="fcol"><label>Kategori</label><input id="peKategori" placeholder="Kategori (Minuman / Makanan / Jasa)"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.2 3.9A2 2 0 0 0 7.52 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><div class="fcol"><label>Grup produk</label><input id="peGrup" placeholder="Grup produk"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg></span><div class="fcol"><label>SKU / Barcode</label><input id="peSKU" placeholder="SKU / Barcode"></div><button type="button" class="primary" style="flex:none;align-self:flex-end;padding:10px 14px" onclick="bukaScanKamera('form')" title="Scan barcode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Scan</button></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><div class="fcol"><label>Satuan</label><input id="peSatuan" placeholder="Satuan (pcs / kg / porsi)" value="pcs"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><div class="fcol"><label>Stok minimum (peringatan)</label><input id="peStokMin" type="number" placeholder="5" value="5"></div></div>
+<div class="hr-block"><div class="hr-title">Harga Lain <span class="hr-hint">mis. harga grosir — pilih di kasir lewat tombol "Harga Lain"</span></div><div id="peHargaLain" class="hr-editor" data-kolom="label,harga"><button type="button" class="secondary" onclick="tambahBarisHarga('peHargaLain')">+ Tambah Harga Lain</button></div></div>
+<div class="hr-block"><div class="hr-title">Harga Jumlah (multi-tingkat) <span class="hr-hint">mis. beli ≥ 12 harganya berubah otomatis di kasir</span></div><div id="peHargaJumlah" class="hr-editor" data-kolom="minQty,harga"><button type="button" class="secondary" onclick="tambahBarisHarga('peHargaJumlah')">+ Tambah Tingkat Harga</button></div></div>
+<div class="hr-block"><div class="hr-title">Satuan Varian <span class="hr-hint">mis. "lsn" isi 12 — pilih di kasir lewat tombol "Varian"</span></div><div id="peVarian" class="hr-editor" data-kolom="label,isi,harga"><button type="button" class="secondary" onclick="tambahBarisHarga('peVarian')">+ Tambah Varian</button></div></div>
+<button class="primary" style="width:100%;padding:14px;margin-top:12px;font-size:16px" onclick="simpanProdukEdit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> SIMPAN</button>
+<button class="danger" style="width:100%;padding:12px;margin-top:8px" onclick="hapusProduk(document.getElementById('peId').value, this)">Hapus Produk</button>
+</div>
+<div class="card list-view">
+<div class="countbar"><span id="produkCount">Produk: 0</span><span id="produkStokCount">Stok: 0 pcs</span></div>
+<h3 style="margin:0 0 8px">Produk</h3>
+<div class="tambah-row" style="display:flex;gap:8px;position:relative"><button class="primary" onclick="bukaFormProdukTambah()">＋ Tambah Produk</button><button class="secondary" id="btnLainnyaProduk" onclick="toggleMenuLainnyaProduk()" title="Lainnya" aria-label="Lainnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div id="menuLainnyaProduk" class="dropdown-panel" style="display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(230px,84vw);z-index:30"><div class="drop-item" onclick="tutupMenuLainnyaProduk();exportProduk()">Export (CSV)</div><div class="drop-item" onclick="tutupMenuLainnyaProduk();imporProdukDariCSV()">Impor CSV</div><div class="drop-item" onclick="tutupMenuLainnyaProduk();unduhTemplateImpor()">Unduh Template</div></div></div>
+<div style="margin-top:8px"><button class="secondary" style="width:100%" onclick="bukaSalinProduk()">Salin produk dari cabang lain</button></div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:10px;position:relative"><div class="searchbar" style="flex:1;min-width:0"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span><input id="cariProdukMaster" placeholder="Cari produk / SKU / barcode" oninput="renderProdukTable()"><button class="secondary" id="btnHapusCariProduk" onclick="bersihkanCariProduk()" title="Hapus pencarian" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button><button class="secondary" onclick="bukaScanKamera('produk')" title="Scan barcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button></div><button class="secondary" id="btnFilterGrup" onclick="toggleDropdownGrup()" style="display:flex;align-items:center;gap:4px;flex:none"><span id="filterGrupLabel">Semua</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="dropdownGrupProduk" class="dropdown-panel" style="display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(260px,86vw);z-index:30"></div></div>
+<div id="produkTotal" class="totalbar" style="margin-top:10px"><div><span>Modal</span><b id="produkTotalModal">Rp 0</b></div><div><span>Jual</span><b id="produkTotalJual">Rp 0</b></div><div class="lab"><span>Laba</span><b id="produkTotalLaba">Rp 0</b></div></div>
+<div id="produkTable" style="margin-top:6px"></div>
+
+</div>
+</section>
+
+<section id="stok">
+<div class="card"><h3>Stok — Cabang Aktif</h3><div id="stokTable"></div></div>
+<div class="card"><h3>Laporan Stok</h3><button class="secondary" onclick="muatLaporanStok()">Muat Laporan Stok</button><div id="lapStokBox" style="margin-top:10px"></div></div>
+<div class="card"><h3>Stok Opname</h3><p style="color:#64748b;font-size:14px">Hitung stok fisik, bandingkan dengan sistem. Selisih tercatat dan stok disesuaikan.</p>
+<label>Produk <select id="opProduk"></select></label>
+<div class="flex"><input id="opFisik" type="number" placeholder="Stok fisik"><input id="opKet" placeholder="Keterangan"></div>
+<button class="primary" onclick="simpanOpname()">Simpan Opname</button><div id="opnameTable" style="margin-top:12px"></div></div>
+<div class="card"><h3>Saran Order Otomatis</h3><button class="secondary" onclick="muatSaranOrder()">Hitung Saran Order</button><div id="saranBox" style="margin-top:10px"></div></div>
+<div class="card"><h3>Cetak Label Barcode</h3><div id="labelList"></div><button class="secondary" onclick="gambarLabel()">Tampilkan Label</button> <button class="secondary" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Cetak Label</button><div id="labelBox" style="margin-top:12px"></div></div>
+</section>
+
+<section id="pembelian">
+<div class="card">
+<div class="form-view" id="formPemasok"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Pemasok</h3></div><input type="hidden" id="pmId"><div class="flex"><input id="pmNama" placeholder="Nama pemasok *"><input id="pmTelp" placeholder="Telepon"><input id="pmAlamat" placeholder="Alamat"></div><button class="primary" onclick="simpanPemasok()">Simpan Pemasok</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Pemasok</h3><button class="primary" onclick="document.getElementById('pmId').value='';['pmNama','pmTelp','pmAlamat'].forEach(function(i){document.getElementById(i).value=''});var j=document.querySelector('#formPemasok h3');if(j)j.textContent='Tambah Pemasok';bukaForm('pembelian','formPemasok')">＋ Tambah Pemasok</button></div><div id="pemasokTable" style="margin-top:12px"></div></div>
+</div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Pembelian</h3><button class="primary" onclick="baruPembelian()">＋ Pembelian Baru</button></div>
+<p style="color:#64748b;font-size:14px">Simpan sebagai DRAFT: stok belum bertambah, kas belum bergerak. Tekan PROSES: stok + pengeluaran + utang terbentuk sekaligus dan setelah itu tidak bisa diubah.</p>
+<div id="pembelianTable" style="margin-top:12px"></div>
+</div>
+<div class="card form-view" id="formPembelian"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Pembelian Baru</h3></div>
+<input type="hidden" id="beliPemasok">
+<div class="frow" onclick="bukaPickerPemasok()"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><div class="fcol"><label>Pemasok</label><div id="beliPemasokLabel" style="font-size:16px">Pilih pemasok…</div></div><span style="font-size:20px;color:#94a3b8">›</span></div>
+<div id="beliItems" style="margin-top:10px"></div>
+<button class="secondary" onclick="bukaPickerProduk(false)" style="width:100%">+ Tambah Produk</button>
+<div id="beliTotalBox" style="margin-top:12px"></div>
+<div class="flex"><input id="beliDiskon" type="text" inputmode="decimal" value="0" placeholder="Diskon (Rp)" oninput="formatUangInput(this);hitungTotalBeli()"><input id="beliPajak" type="text" inputmode="decimal" value="0" placeholder="Pajak (Rp)" oninput="formatUangInput(this);hitungTotalBeli()"><input id="beliBiaya" type="text" inputmode="decimal" value="0" placeholder="Biaya lain (Rp)" oninput="formatUangInput(this);hitungTotalBeli()"></div>
+<label>Bayar (Rp, kosongkan = hutang) <input id="beliBayar" type="text" inputmode="decimal" value="0" oninput="formatUangInput(this)"></label>
+<input id="beliCatatan" placeholder="Keterangan pembelian">
+<button class="primary" onclick="simpanPembelian()" style="width:100%;padding:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> SIMPAN DRAFT</button></div>
+<div class="card form-view" id="formBeliItem"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Item</h3><button class="danger" id="beliItemHapusBtn" style="display:none;margin-left:auto" onclick="hapusItemBeliForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg> Hapus</button></div>
+<input type="hidden" id="beliItemProdukId">
+<div class="frow" onclick="bukaPickerProduk(true)"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg></span><div class="fcol"><label>Produk/Bahan Baku</label><div id="beliItemProdukLabel" style="font-size:16px">Pilih produk…</div></div><span style="font-size:20px;color:#94a3b8">›</span></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg></span><div class="fcol"><label>Jumlah</label><input id="beliItemQty" type="number" value="1" min="1" oninput="hitungItemBeli()"></div><div class="fcol"><label>Satuan</label><input id="beliItemSatuan" value="pcs" readonly></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><div class="fcol"><label>Harga beli (total)</label><input id="beliItemTotal" type="text" inputmode="decimal" placeholder="0" oninput="formatUangInput(this);hitungItemBeli()"></div></div>
+<div class="frow2"><div class="fcol"><label>Harga beli per item</label><input id="beliItemPerItem" readonly></div><div class="fcol"><label>Harga jual per item</label><input id="beliItemJual" type="text" inputmode="decimal" oninput="formatUangInput(this);hitungItemBeli()"></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></span><div class="fcol"><label>Laba</label><input id="beliItemLaba" readonly></div></div>
+<div class="frow"><span class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><div class="fcol"><label>Kedaluwarsa</label><input id="beliItemKedaluwarsa" type="date"></div><button class="secondary" onclick="document.getElementById('beliItemKedaluwarsa').value=''"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<button class="primary" onclick="simpanItemBeli()" style="width:100%;padding:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> SIMPAN</button></div>
+<div class="card form-view" id="pickerPemasok"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Pilih Pemasok</h3></div>
+<input id="cariPemasok" placeholder="🔍 Cari pemasok…" oninput="renderPickerPemasok()">
+<div id="daftarPemasok" style="margin-top:8px"></div>
+<button class="secondary" onclick="tampilFormPemasokBaru()" style="width:100%;margin-top:10px">+ Pemasok Baru</button>
+<div id="formPemasokBaru" style="display:none;margin-top:10px"><div class="flex"><input id="pmBaruNama" placeholder="Nama pemasok *"><input id="pmBaruTelp" placeholder="Telepon"></div><button class="primary" onclick="simpanPemasokBaru()" style="width:100%">Simpan Pemasok</button></div></div>
+<div class="card form-view" id="pickerProduk"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Pilih Produk</h3></div>
+<div style="display:flex;gap:8px"><input id="cariProdukBeli" placeholder="🔍 Cari nama / SKU…" oninput="renderPickerProduk()" style="flex:1"><button class="secondary" onclick="bukaScanKamera('beli')" aria-label="Scan barcode">Scan</button></div>
+<div id="daftarProduk" style="margin-top:8px"></div></div>
+<div class="card form-view" id="detailPembelian"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0" id="detailPembelianJudul">Pembelian</h3></div>
+<div id="detailPembelianBody"></div></div>
+</section>
+
+<section id="pengeluaran">
+<div class="card form-view" id="formPengeluaran"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Catat Pengeluaran</h3></div><div class="flex"><select id="pgKategori"></select><input id="pgKet" placeholder="Keterangan"><input id="pgNominal" type="text" inputmode="decimal" placeholder="Nominal Rp" oninput="formatUangInput(this)"></div>
+<label>Efek ke laba <select id="pgEfek"><option value="TidakMengurangi">Tidak mengurangi</option><option value="MengurangiLaba">Mengurangi laba bersih</option><option value="MengurangiOngkir">Mengurangi ongkos kirim</option></select></label>
+<button class="primary" onclick="simpanPengeluaran()">Simpan Pengeluaran</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Pengeluaran</h3><button class="primary" onclick="document.getElementById('pgKet').value='';document.getElementById('pgNominal').value='';bukaForm('pengeluaran')">＋ Catat Pengeluaran</button></div><div id="pengeluaranTable"></div></div>
+</section>
+
+<section id="aruskas">
+<div class="card form-view" id="formArusKas"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Uang Masuk / Keluar Manual</h3></div><div class="flex"><select id="ukJenis"><option>Masuk</option><option>Keluar</option></select><input id="ukKet" placeholder="Keterangan"><input id="ukNominal" type="text" inputmode="decimal" placeholder="Nominal Rp" oninput="formatUangInput(this)"></div><button class="primary" onclick="simpanUangKas()">Simpan</button></div>
+<div class="card list-view"><h3>Ringkasan Kas &amp; Laba</h3><div id="kasSummary"></div><button class="secondary" onclick="exportKasCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Export Arus Kas (CSV)</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Arus Kas Terakhir</h3><button class="primary" onclick="document.getElementById('ukKet').value='';document.getElementById('ukNominal').value='';bukaForm('aruskas')">＋ Catat Kas</button></div><div id="kasTable"></div></div>
+</section>
+
+<section id="utang">
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Utang Pemasok</h3><button class="primary" onclick="document.getElementById('cicilNominal').value='';document.getElementById('cicilKet').value='';bukaForm('utang','formCicil')">＋ Cicil Utang</button></div><p style="color:#64748b;font-size:14px">Utang terbentuk otomatis saat pembelian diproses dengan sisa bayar &gt; 0.</p><div id="utangTable"></div></div>
+<div class="card form-view" id="formCicil"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Cicil Utang</h3></div><label>Utang <select id="cicilUtangId"></select></label><div class="flex"><input id="cicilNominal" type="text" inputmode="decimal" placeholder="Nominal cicilan (Rp)" oninput="formatUangInput(this)"><input id="cicilKet" placeholder="Keterangan"></div><button class="primary" onclick="cicilUtang()">Simpan Cicilan</button></div>
+</section>
+
+<section id="pelanggan">
+<div class="card form-view" id="formPelanggan"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Pelanggan</h3></div><input id="plId" type="hidden"><div class="flex"><input id="plNama" placeholder="Nama *"><input id="plTelp" placeholder="Telepon / WA"><input id="plAlamat" placeholder="Alamat"><input id="plLahir" type="date" placeholder="Tanggal lahir"></div><button class="primary" onclick="simpanPelanggan()">Simpan Pelanggan</button> <button class="secondary" onclick="resetPelanggan()">Batal</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Pelanggan &amp; Piutang</h3><button class="primary" onclick="resetPelanggan();bukaForm('pelanggan')">＋ Tambah Pelanggan</button></div><label class="checkrow"><input id="plFilterPiutang" type="checkbox" onchange="renderPelanggan()"> Hanya yang berpiutang</label><div id="pelangganTable" style="margin-top:10px"></div></div>
+<div class="card list-view"><h3>Poin Pelanggan</h3><p style="color:#64748b;font-size:14px">Koreksi manual hanya untuk Admin.</p>
+<label>Pelanggan <select id="poinPelanggan"></select></label>
+<div class="flex"><input id="poinJumlah" type="number" placeholder="Jumlah poin (+ tambah / - kurangi)"><input id="poinKet" placeholder="Keterangan koreksi"></div>
+<button class="primary" onclick="koreksiPoin()">Simpan Koreksi Poin</button> <button class="secondary" onclick="muatRiwayatPoin()">Lihat Riwayat Poin</button>
+<div id="riwayatPoinBox" style="margin-top:10px"></div></div>
+<div class="card list-view"><h3>Tagihan Gabungan</h3><label>Pelanggan <select id="tagihanPelanggan"></select></label><button class="primary" onclick="tagihanGabungan()">Buat Tagihan Gabungan</button><div id="tagihanBox" style="margin-top:10px"></div></div>
+<div class="card list-view"><h3>Pengingat Piutang (Jatuh Tempo)</h3><p style="color:#64748b;font-size:14px">Piutang yang transaksi tertuanya sudah lewat batas jatuh tempo (default 7 hari, atur di Pengaturan).</p><button class="primary" onclick="muatPengingatPiutang()">Muat Pengingat Piutang</button><div id="pengingatBox" style="margin-top:10px"></div></div>
+<div class="card list-view"><h3>Pelanggan Lama Tidak Datang (Win-back)</h3><p style="color:#64748b;font-size:14px">Pelanggan yang terakhir belinya lebih dari 30 hari lalu — cocok dihubungi lagi.</p><div id="winbackBox"></div></div>
+</section>
+
+<section id="meja">
+<div class="card form-view" id="formMeja"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Meja</h3></div><div class="flex"><input id="mjNama" placeholder="Nama meja (mis. Meja 1)"></div><button class="primary" onclick="simpanMeja()">Simpan Meja</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Meja</h3><button class="primary" onclick="document.getElementById('mjNama').value='';bukaForm('meja','formMeja')">＋ Tambah Meja</button></div><div id="mejaTable" style="margin-top:12px"></div></div>
+<div class="card list-view"><h3>Dapur — Pesanan</h3><button class="secondary" onclick="muatDapur()">Muat Ulang Dapur</button><div id="dapurBox" style="margin-top:10px"></div></div>
+</section>
+
+<section id="master">
+<div class="card list-view"><h3>Master</h3><div class="flex"><button class="secondary" onclick="go('produk')">Produk</button><button class="secondary" onclick="go('pelanggan')">Pelanggan</button><button class="secondary" onclick="go('pembelian')">Pemasok</button><button class="secondary" onclick="go('cepat')">Transaksi Cepat</button><button class="secondary" onclick="go('katalog')">Katalog</button><button class="secondary" onclick="go('promo')">Poin</button></div></div>
+<div class="card">
+<div class="form-view" id="formGrup"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Grup</h3></div><input id="gId" type="hidden"><div class="flex"><input id="gNama" placeholder="Nama grup"></div><button class="primary" onclick="simpanGrup()">Simpan Grup</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Grup Produk</h3><button class="primary" onclick="document.getElementById('gNama').value='';bukaForm('master','formGrup')">＋ Tambah Grup</button></div><div id="grupTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<div class="form-view" id="formSatuan"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Satuan</h3></div><input id="stId" type="hidden"><div class="flex"><input id="stNama" placeholder="Nama satuan"><input id="stSingkat" placeholder="Singkatan"><select id="stDesimal"><option value="TIDAK">Desimal: TIDAK</option><option value="YA">Desimal: YA</option></select></div><button class="primary" onclick="simpanSatuan()">Simpan Satuan</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Satuan</h3><button class="primary" onclick="document.getElementById('stNama').value='';document.getElementById('stSingkat').value='';bukaForm('master','formSatuan')">＋ Tambah Satuan</button></div><div id="satuanTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<div class="form-view" id="formJenisBayar"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Jenis Pembayaran</h3></div><input id="jbId" type="hidden"><div class="flex"><input id="jbNama" placeholder="Nama jenis bayar (mis. QRIS)"></div><button class="primary" onclick="simpanJenisBayar()">Simpan</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Jenis Pembayaran</h3><button class="primary" onclick="document.getElementById('jbNama').value='';bukaForm('master','formJenisBayar')">＋ Tambah Jenis Bayar</button></div><div id="jenisBayarTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<div class="form-view" id="formItemPengeluaran"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Item Pengeluaran</h3></div><input id="ipId" type="hidden"><div class="flex"><input id="ipNama" placeholder="Nama item pengeluaran (mis. Listrik)"></div><button class="primary" onclick="simpanItemPengeluaran()">Simpan</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Item Pengeluaran</h3><button class="primary" onclick="document.getElementById('ipNama').value='';bukaForm('master','formItemPengeluaran')">＋ Tambah Item Pengeluaran</button></div><div id="itemPengeluaranTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<div class="form-view" id="formTeks"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Teks</h3></div><input id="txId" type="hidden"><div class="flex"><input id="txNama" placeholder="Nama teks"><input id="txKet" placeholder="Keterangan / isi teks"><select id="txJenis"><option value="Item">Catatan Item</option><option value="Struk">Catatan Struk</option></select></div><button class="primary" onclick="simpanTeks()">Simpan Teks</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Teks (Template Catatan)</h3><button class="primary" onclick="document.getElementById('txNama').value='';document.getElementById('txKet').value='';bukaForm('master','formTeks')">＋ Tambah Teks</button></div><div id="teksTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<div class="form-view" id="formPegawai"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Pegawai</h3></div><input id="pgwId" type="hidden"><div class="flex"><input id="pgwNama" placeholder="Nama pegawai"><input id="pgwTelp" placeholder="Telepon"><input id="pgwJabatan" placeholder="Jabatan"><input id="pgwTarget" type="text" inputmode="decimal" placeholder="Target (Rp)" oninput="formatUangInput(this)"><input id="pgwKomisi" type="number" placeholder="Komisi (%)"></div><button class="primary" onclick="simpanPegawai()">Simpan Pegawai</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Pegawai (Target &amp; Komisi)</h3><button class="primary" onclick="['pgwNama','pgwTelp','pgwJabatan','pgwTarget','pgwKomisi'].forEach(function(i){document.getElementById(i).value=''});bukaForm('master','formPegawai')">＋ Tambah Pegawai</button></div><div id="pegawaiTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card">
+<div class="form-view" id="formBahan"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Bahan Baku</h3></div><div class="flex"><input id="bNama" placeholder="Nama bahan *"><input id="bSatuan" placeholder="Satuan (kg / liter / pcs)"><input id="bStok" type="number" placeholder="Stok"><input id="bHarga" type="text" inputmode="decimal" placeholder="Harga per satuan" oninput="formatUangInput(this)"><input id="bMin" type="number" placeholder="Stok minimum" value="5"></div><button class="primary" onclick="simpanBahan()">Simpan Bahan</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Bahan Baku</h3><button class="primary" onclick="['bNama','bSatuan','bStok','bHarga'].forEach(function(i){document.getElementById(i).value=''});bukaForm('master','formBahan')">＋ Tambah Bahan</button></div><div id="bahanTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card list-view"><h3>Resep &amp; HPP Kalkulator</h3><p style="color:#64748b;font-size:14px">Harga modal produk dihitung otomatis dari resep, dan stok bahan berkurang saat produk terjual.</p>
+<label>Produk <select id="resepProduk" onchange="renderBahan()"></select></label>
+<div class="flex"><select id="resepBahan"></select><input id="resepQty" type="number" step="0.01" placeholder="Qty pakai per produk"></div>
+<button class="primary" onclick="tambahResepRow()">Tambah ke Resep</button>
+<div id="resepList" style="margin-top:10px"></div><div id="resepHpp" style="font-weight:700;margin-top:8px"></div>
+<button class="secondary" onclick="simpanResep()">Simpan Resep &amp; Hitung HPP</button></div>
+</section>
+
+<section id="katalog">
+<div class="card form-view" id="formKatalog"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Katalog</h3></div><p style="color:#64748b;font-size:14px">Katalog dibuka lewat tautan publik — pelanggan tidak perlu aplikasi.</p>
+<input id="ktgId" type="hidden"><input id="ktgNama" placeholder="Nama katalog *">
+<label class="checkrow"><input id="ktgGambar" type="checkbox" checked> Tampilkan gambar</label>
+<label class="checkrow"><input id="ktgHarga" type="checkbox" checked> Tampilkan harga</label>
+<label class="checkrow"><input id="ktgStok" type="checkbox"> Tampilkan stok</label>
+<label class="checkrow"><input id="ktgSembunyiKosong" type="checkbox"> Jangan tampilkan bila stok kosong</label>
+<label class="checkrow"><input id="ktgKet" type="checkbox"> Tampilkan keterangan</label>
+<input id="ktgFooter" placeholder="Footer katalog (mis. Terima kasih)">
+<button class="primary" onclick="simpanKatalog()">Simpan Katalog</button> <button class="secondary" onclick="resetKatalog()">Batal</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Katalog</h3><button class="primary" onclick="resetKatalog();bukaForm('katalog')">＋ Tambah Katalog</button></div><div id="katalogTable"></div><div id="katalogLinkBox" style="margin-top:10px"></div></div>
+<div class="card list-view"><h3>Pratinjau Katalog Publik</h3><div id="katalogPreview"></div></div>
+</section>
+
+<section id="promo">
+<div class="card form-view" id="formPromo"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Promo</h3></div><input id="prmId" type="hidden"><div class="flex">
+<input id="prmNama" placeholder="Nama promo *">
+<select id="prmJenis" onchange="promoJenisGanti()"><option value="BeliXGratisY">Beli X Gratis Y</option><option value="DiskonPersen">Diskon Persen</option><option value="DiskonNominal">Diskon Nominal</option><option value="HappyHour">Happy Hour</option><option value="Bundling">Bundling</option></select>
+<input id="prmNilai" type="text" inputmode="decimal" placeholder="Nilai (persen / nominal / sesuai jenis)" oninput="formatPromoNilaiInput()">
+<input id="prmSyarat" placeholder='Syarat JSON, mis. {"produkId":"PRD-..","beli":2,"gratis":1} atau {"minTotal":50000}'></div>
+<div class="flex"><input id="prmMulai" type="date"><input id="prmSelesai" type="date"><input id="prmJamMulai" type="time"><input id="prmJamSelesai" type="time"></div>
+<div class="flex"><input id="prmHari" placeholder="Hari berlaku (mis. Senin,Selasa)"><input id="prmCabang" placeholder="Cabang ID (kosong = semua cabang)"></div>
+<button class="primary" onclick="simpanPromo()">Simpan Promo</button> <button class="secondary" onclick="resetPromo()">Batal</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Promo</h3><button class="primary" onclick="resetPromo();bukaForm('promo')">＋ Tambah Promo</button></div><div id="promoTable"></div></div>
+<div class="card list-view"><h3>Tier Member</h3><p style="color:#64748b;font-size:14px">Tier dihitung otomatis dari TotalBeli pelanggan.</p><div id="tierTable"></div>
+<div class="flex"><input id="tierNama" placeholder="Nama tier (mis. Silver)"><input id="tierMin" type="text" inputmode="decimal" placeholder="Min total beli (Rp)" oninput="formatUangInput(this)"><input id="tierDiskon" type="number" placeholder="Diskon (%)"><input id="tierManfaat" placeholder="Manfaat tier"></div><button class="secondary" onclick="catatTier()">Simpan Tier</button></div>
+<div class="card list-view"><h3>Ulang Tahun Bulan Ini — Promo Ulang Tahun</h3><div id="ulangTahunBox"></div></div>
+</section>
+
+<section id="laporan">
+<div class="card"><h3>Laporan</h3>
+<div class="flex"><label>Dari <input id="lapDari" type="date"></label><label>Sampai <input id="lapSampai" type="date"></label><label>Cabang <select id="lapCabang"></select></label>
+<label>Jenis <select id="lapJenis"><option value="penjualan">Penjualan</option><option value="pengeluaran">Pengeluaran</option><option value="piutang">Piutang</option><option value="pembayaran">Pembayaran</option><option value="stok">Stok</option><option value="labarugi">Laba Rugi</option><option value="pajak">Pajak</option></select></label></div>
+<div class="flex"><button class="primary" onclick="muatLaporan()">Tampilkan Laporan</button><button class="secondary" onclick="exportLaporan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Export Laporan (CSV bulanan)</button><button class="secondary" onclick="exportCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Export Transaksi (CSV)</button><button class="secondary" onclick="backupJSON()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Backup Semua Data (JSON)</button></div>
+<div id="laporanBox" style="margin-top:12px"></div>
+<div id="pieBox" style="margin-top:12px"></div>
+<div id="topKasirBox" style="margin-top:12px"></div></div>
+<div class="card"><h3>Ringkasan</h3><div id="laporanSummary"></div><h3>Semua Transaksi</h3><div id="laporanTable"></div></div>
+<div class="card"><h3>Laporan 7 Hari Terakhir</h3><div id="laporanPremium"></div></div>
+</section>
+
+<section id="laporbos">
+<div class="card"><h3>Lapor Bos</h3><p style="color:#64748b;font-size:14px">Pratinjau laporan dulu, lalu kirim manual. Nomor HP tujuan tanpa “+” (isi di Pengaturan &gt; Nomor WhatsApp Pemilik).</p>
+<div class="flex"><label>Tanggal <input id="lbTanggal" type="date"></label><label>Cabang <select id="lbCabang"></select></label><label>Mode <select id="lbMode"><option value="rekap">Rekap</option><option value="detail">Detail</option></select></label></div>
+<button class="primary" onclick="pratinjauLaporBos()">Pratinjau Laporan</button>
+<pre id="lbPreview" style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:10px"></pre>
+<button class="secondary" id="lbWaBtn" onclick="kirimLaporBosWA()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WHATSAPP</button> <button class="secondary" onclick="cetakLaporBos()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> CETAK</button> <span id="lbWaLink"></span></div>
+</section>
+
+<section id="pengguna">
+<div class="card form-view" id="formPengguna"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Pengguna</h3></div><p style="color:#64748b;font-size:14px">Admin bisa semua menu. Kasir hanya Home, Transaksi Baru, dan Pelanggan &amp; Piutang (plus batas izin di bawah). Akun login (email + kata sandi) dibuat di dashboard Supabase; email di sini harus sama dengan email akun tersebut.</p>
+<input id="uId" type="hidden"><div class="flex"><input id="uNama" placeholder="Nama pengguna *"><input id="uEmail" type="email" placeholder="Email akun login *"><select id="uPeran"><option>Kasir</option><option>Admin</option></select><select id="uCabang"><option value="">— Semua cabang —</option></select>
+<select id="uAkses"><option>Tidak dibatasi</option><option>1 Jam</option><option>3 Jam</option><option>Hari ini</option><option>7 Hari</option><option>30 Hari</option></select></div>
+<h4>Izin Granular</h4><div id="izinBox" class="flex"></div>
+<button class="primary" onclick="simpanPengguna()">Simpan Pengguna</button> <button class="secondary" onclick="resetPengguna()">Batal</button></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Pengguna</h3><button class="primary" onclick="resetPengguna();bukaForm('pengguna')">＋ Tambah Pengguna</button></div><div id="penggunaTable"></div></div>
+</section>
+
+<section id="pengaturan">
+<div id="bannerMigrasiCabang" style="display:none;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.5"><b>Migrasi cabang belum dijalankan</b> — pelanggan/pemasok belum terpisah per cabang. Jalankan <b>migrasi-cabang-v441.sql</b> di SQL Editor Supabase.</div>
+<div class="card list-view" id="profilTokoCard"><button class="secondary" onclick="kembaliDariProfil()" style="margin-bottom:10px">← Kembali</button><h3>Profil Toko</h3>
+<h4 style="margin:14px 0 6px">Logo Struk</h4>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div><label>Logo 1 (atas struk)</label><div class="file-pick"><label class="btn-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Pilih Logo<input id="logoFile" type="file" accept="image/*" style="display:none" onchange="pilihLogo(this,'LogoToko')"></label><span class="file-nama" id="logoNama">Belum ada file</span></div><div style="margin-top:6px"><img id="logoPreview" alt="Logo 1" style="max-width:100px;max-height:100px;display:none;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff"></div><button class="secondary" id="logoHapusBtn" style="display:none;margin-top:6px" onclick="hapusLogo('LogoToko')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Hapus</button></div>
+<div><label>Logo 2 (gambar struk &amp; WhatsApp)</label><div class="file-pick"><label class="btn-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Pilih Logo<input id="logo2File" type="file" accept="image/*" style="display:none" onchange="pilihLogo(this,'Logo2')"></label><span class="file-nama" id="logo2Nama">Belum ada file</span></div><div style="margin-top:6px"><img id="logo2Preview" alt="Logo 2" style="max-width:100px;max-height:100px;display:none;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff"></div><button class="secondary" id="logo2HapusBtn" style="display:none;margin-top:6px" onclick="hapusLogo('Logo2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Hapus</button></div>
+<div><label>Watermark (belakang struk)</label><div class="file-pick"><label class="btn-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Pilih Watermark<input id="wmFile" type="file" accept="image/*" style="display:none" onchange="pilihLogo(this,'Watermark')"></label><span class="file-nama" id="wmNama">Belum ada file</span></div><div style="margin-top:6px"><img id="wmPreview" alt="Watermark" style="max-width:100px;max-height:100px;display:none;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff"></div><button class="secondary" id="wmHapusBtn" style="display:none;margin-top:6px" onclick="hapusLogo('Watermark')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Hapus</button></div>
+</div>
+<label>Nama Toko <input id="sNama" oninput="pratinjauProfil()"></label>
+<label>Slogan — tampil di bawah nama toko di struk (opsional) <input id="sSlogan" placeholder="Contoh: Toko Kelontong & ATK" oninput="pratinjauProfil()"></label>
+<label>Alamat <input id="sAlamat" oninput="pratinjauProfil()"></label>
+<label>Kota <input id="sKota" placeholder="Contoh: Kota Bersih" oninput="pratinjauProfil()"></label>
+<label>Telepon <input id="sTelp" oninput="pratinjauProfil()"></label>
+<label>Print Footer — kalimat penutup di bawah struk <input id="sFooter" placeholder="Terima kasih" oninput="pratinjauProfil()"></label>
+<h4 style="margin:14px 0 6px">Pratinjau Struk</h4>
+<div id="profilPreview" style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px"></div>
+<button class="primary" onclick="simpanPengaturan()" style="margin-top:12px">Simpan Profil Toko</button></div>
+<div class="card list-view"><h3>Pengaturan Operasional</h3>
+<label>Target Omzet Harian (Rp) <input id="sTarget" type="text" inputmode="decimal" oninput="formatUangInput(this)"></label>
+<label>Cabang Aktif <select id="sCabangAktif"></select><small id="sCabangTerkunciKet" style="display:none;color:#64748b">Terkunci ke cabang Anda</small></label>
+<label>Nomor WhatsApp Pemilik (format 628xx tanpa +) <input id="sWa" placeholder="62812xxxx"></label>
+<label>Batas Jatuh Tempo Piutang (hari) <input id="sJatuhTempo" type="number" value="7"></label>
+<div class="flex">
+<label>Poin Aktif <select id="sPoinAktif"><option value="YA">YA</option><option value="TIDAK">TIDAK</option></select></label>
+<label>Rp per 1 Poin (PoinPerRupiah) <input id="sPoinPer" type="number" value="1000"></label>
+<label>Poin per Rp1.000 tukar (PoinTukarRate) <input id="sPoinRate" type="number" value="100"></label>
+<label>Pajak Aktif <select id="sPajakAktif"><option value="TIDAK">TIDAK</option><option value="YA">YA</option></select></label>
+<label>Pajak (%) <input id="sPajakPersen" type="number" value="0"></label>
+<label>Bahasa <select id="sBahasa"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+<label>Format Tanggal <input id="sFormatTanggal" value="dd-mm-yyyy"></label>
+<label>Mode Gelap <select id="sGelap"><option value="TIDAK">TIDAK</option><option value="YA">YA</option></select></label>
+<label>Tampilkan Poin di Struk <select id="sPoinStruk"><option value="YA">YA</option><option value="TIDAK">TIDAK</option></select></label>
+<label>Watermark Struk <select id="sWatermark"><option value="TIDAK">TIDAK</option><option value="YA">YA</option></select></label>
+<label>Ukuran Kertas Struk <select id="sKertas"><option value="58">58 mm</option><option value="80">80 mm</option></select></label>
+<label>Mode Meja Aktif <select id="sMeja"><option value="TIDAK">TIDAK</option><option value="YA">YA</option></select></label>
+<label>Promo Aktif <select id="sPromo"><option value="YA">YA</option><option value="TIDAK">TIDAK</option></select></label>
+<label>Multi Cabang Aktif <select id="sMultiCabang"><option value="YA">YA</option><option value="TIDAK">TIDAK</option></select></label>
+</div>
+<button class="primary" onclick="simpanPengaturan()">Simpan Pengaturan</button></div>
+<div class="card">
+<div class="form-view" id="formCabang"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Cabang</h3></div><input id="cbId" type="hidden"><div class="flex"><input id="cbNama" placeholder="Nama cabang *"><input id="cbAlamat" placeholder="Alamat"><input id="cbTelp" placeholder="Telepon"></div><button class="primary" onclick="simpanCabang()">Simpan Cabang</button></div>
+<div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Cabang</h3><button class="primary" onclick="['cbNama','cbAlamat','cbTelp'].forEach(function(i){document.getElementById(i).value=''});bukaForm('pengaturan','formCabang')">＋ Tambah Cabang</button></div><div id="cabangTable" style="margin-top:10px"></div></div>
+</div>
+<div class="card list-view"><h3>Terjemahan Bebas (Istilah Struk)</h3><div id="terjemahanBox"></div><button class="secondary" onclick="simpanTerjemahan()">Simpan Terjemahan</button></div>
+<div class="card list-view"><h3>Logs — Jejak Audit (100 terbaru)</h3><button class="secondary" onclick="muatLogs()">Muat Logs</button><div id="logsBox" style="margin-top:10px"></div></div>
+</section>
+
+<section id="printArea"><div id="strukPrint"></div></section>
+
+<section id="katalogPublik" style="display:none"><div class="card"><div id="katalogPublikBody"><p style="color:#64748b">Memuat katalog…</p></div></div></section>
+</main>
+<nav id="bottomNav">
+  <button class="active" data-sec="dashboard" onclick="show('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Beranda</button>
+  <button data-sec="kasir" onclick="show('kasir',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Transaksi</button>
+  <button data-sec="laporan" onclick="show('laporan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>Laporan</button>
+  <button data-sec="master" onclick="show('master',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>Master</button>
+  <button data-sec="pengaturan" onclick="show('pengaturan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Pengaturan</button>
+</nav>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+<script>
+// PWA: daftarkan service worker setelah halaman dimuat.
+// Hanya di http/https — preview file:// dilewati agar tidak rusak.
+// Kegagalan registrasi (mis. offline / browser lama) ditelan diam-diam:
+// aplikasi tetap jalan normal tanpa PWA.
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

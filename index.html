@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#3b82f6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,23 +15,21 @@
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 /* ============================================================
-   ZPOS v4 — mobile-first, clean & professional (Teal Klasik)
+   ZPOS v4 — mobile-first, clean & professional (Biru KASA POS)
    Base = ponsel (~360px). Tablet/desktop via min-width.
    ============================================================ */
 *{box-sizing:border-box}
-:root{--teal:#0f766e;--teal2:#14b8a6;--teal-d:#0b5e57;--teal-soft:#f0fdfa;--gold:#b45309;--ink:#0f172a;--muted:#64748b;--line:#e6ebf0;--bg:#f4f6f8;--card:#fff;--red:#dc2626;--green:#16a34a}
+:root{--blue:#3b82f6;--blue2:#2563eb;--blue-d:#1e40af;--blue-soft:#eff6ff;--gold:#b45309;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f2f4f7;--card:#fff;--red:#dc2626;--green:#22c55e}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:78px;font-size:15px;line-height:1.45}
 h3{font-size:16px;margin:0 0 10px}
 h4{font-size:15px;margin:14px 0 8px}
 p{margin:0 0 8px}
 
-/* --- Header (teal gradient, seperti mockup) --- */
-header{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px}
-header b{font-size:17px}
+/* --- Header (blue gradient, seperti mockup) --- */
+header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px}
 header small{opacity:.92;font-size:12px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
-.brand-z{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex:none}
 .brand-name{line-height:1.15;white-space:nowrap}
 .burger{background:rgba(255,255,255,.18);color:#fff;border:0;font-size:20px;line-height:1;padding:8px 11px;border-radius:10px;cursor:pointer}
 .hbtn{background:rgba(255,255,255,.18);color:#fff;border:0;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;position:relative}
@@ -43,30 +41,30 @@ header small{opacity:.92;font-size:12px}
 /* --- Halaman daftar / detail (form tersembunyi sampai dibuka) --- */
 .form-view{display:none}
 /* Daftar produk ala Griyo */
-.countbar{background:var(--teal);color:#fff;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}
+.countbar{background:var(--blue);color:#fff;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}
 .plist{border-top:1px solid var(--line)}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .prow:active{background:#f8fafc}
 .prow .pinfo b{font-size:16px;display:block}
 .prow .pinfo span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
 .prow .pharga{text-align:right;flex:none}
-.prow .pharga b{color:#0f766e;font-size:17px;display:block}
+.prow .pharga b{color:#3b82f6;font-size:17px;display:block}
 .prow .pharga span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
 /* --- Baris total produk (v4-34): selebar tabel produk --- */
 .tambah-row>.primary{flex:1}
 .tambah-row>.secondary{flex:none}
-.totalbar{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:9px 12px;display:flex;margin-bottom:10px}
+.totalbar{background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:9px 12px;display:flex;margin-bottom:10px}
 .totalbar>div{flex:1;text-align:center;min-width:0}
-.totalbar>div+div{border-left:1px solid #ccfbf1}
+.totalbar>div+div{border-left:1px solid #dbeafe}
 .totalbar span{display:block;font-size:12px;color:var(--muted)}
 .totalbar b{display:block;font-size:14px;margin-top:2px;white-space:nowrap}
-.totalbar .lab b{color:#0f766e}
+.totalbar .lab b{color:#3b82f6}
 /* --- Panel dropdown (v4-34): menu Lainnya + filter grup --- */
 .dropdown-panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);margin-top:8px;max-height:260px;overflow-y:auto}
 .dropdown-panel .drop-item{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
 .dropdown-panel .drop-item:last-child{border-bottom:0}
 .dropdown-panel .drop-item:active{background:#f8fafc}
-.dropdown-panel .drop-item.aktif{color:#0f766e;font-weight:700}
+.dropdown-panel .drop-item.aktif{color:#3b82f6;font-weight:700}
 /* --- Modal scan barcode (v4-34) --- */
 #scanReader{width:100%;min-height:220px;background:#0f172a;border-radius:12px;overflow:hidden}
 #scanReader video{width:100%!important;height:auto!important}
@@ -84,7 +82,7 @@ header small{opacity:.92;font-size:12px}
 .checkrow input{width:auto;margin:0}
 /* Gambar produk di halaman detail */
 .gambar-box{width:150px;height:150px;border:1.5px solid #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#94a3b8;margin:6px auto;overflow:hidden;background:#f8fafc}
-.gambar-box svg{width:48px;height:48px;color:#0f766e;display:block}
+.gambar-box svg{width:48px;height:48px;color:#3b82f6;display:block}
 /* --- Popup konfirmasi (modal di dalam aplikasi) --- */
 .konfirm-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 12px 40px rgba(15,23,42,.28)}
 .konfirm-judul{font-weight:700;font-size:17px;margin-bottom:8px}
@@ -95,24 +93,24 @@ header small{opacity:.92;font-size:12px}
 .rank-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .rank-row:last-child{border-bottom:0}
 .rank-badge{flex:none;width:26px;height:26px;border-radius:50%;background:#e2e8f0;color:#475569;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.rank-badge.rank-1{background:#0f766e;color:#fff}
+.rank-badge.rank-1{background:#3b82f6;color:#fff}
 .rank-nama{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .rank-nilai{flex:none;text-align:right;font-size:13px;color:#475569;white-space:nowrap}
-.rank-nilai b{color:#0f766e}
-.rank-kosong{font-size:14px;color:#64748b}
+.rank-nilai b{color:#3b82f6}
+.rank-kosong{font-size:14px;color:#6b7280}
 .target-angka{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:#334155}
-.target-persen{font-size:20px;color:#0f766e}
+.target-persen{font-size:20px;color:#3b82f6}
 .target-bar{background:#e2e8f0;height:12px;border-radius:999px;overflow:hidden;margin-top:10px}
-.target-isi{background:#0f766e;height:12px;border-radius:999px}
-.target-sisa{font-size:13px;color:#64748b;margin-top:8px}
+.target-isi{background:#3b82f6;height:12px;border-radius:999px}
+.target-sisa{font-size:13px;color:#6b7280;margin-top:8px}
 /* --- Popup notif (toast modern) --- */
 #errBar{display:none;position:fixed;top:60px;left:0;right:0;z-index:80;pointer-events:none;padding:0 12px}
-.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;max-width:480px;margin:0 auto 8px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px;animation:toastMasuk .25s ease}
-.toast.sukses{border-left-color:#16a34a}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;max-width:480px;margin:0 auto 8px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px;animation:toastMasuk .25s ease}
+.toast.sukses{border-left-color:#22c55e}
 .toast.error{border-left-color:#dc2626}
 .toast.keluar{opacity:0;transform:translateY(-6px);transition:all .3s ease}
-.t-ic{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;background:var(--teal)}
-.toast.sukses .t-ic{background:#16a34a}
+.t-ic{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;background:var(--blue)}
+.toast.sukses .t-ic{background:#22c55e}
 .toast.error .t-ic{background:#dc2626}
 .t-body{flex:1;min-width:0}
 .t-body b{display:block;font-size:14px}
@@ -125,7 +123,7 @@ header small{opacity:.92;font-size:12px}
 .keluar-ikon{width:56px;height:56px;margin:0 auto 12px;color:#dc2626}
 .keluar-ikon svg{width:100%;height:100%;display:block}
 .keluar-judul{font-size:19px;font-weight:800;color:#111827;margin:0 0 6px}
-.keluar-pesan{font-size:14px;color:#64748b;line-height:1.5;margin:0}
+.keluar-pesan{font-size:14px;color:#6b7280;line-height:1.5;margin:0}
 /* --- Panel notifikasi (lonceng) --- */
 .notif-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.22);padding:12px;max-height:70vh;overflow-y:auto}
 .notif-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -140,36 +138,35 @@ header small{opacity:.92;font-size:12px}
 
 /* --- Drawer --- */
 /* Backdrop modal: menutupi layar saat drawer terbuka; ketuk area gelap
-   untuk menutup drawer (closeDrawer). Pintasan dashboard memang tidak
-   bisa diklik selama drawer terbuka — tutup dulu lewat tombol menu atau
-   ketuk area gelap. Drawer juga tertutup saat berpindah menu lewat show(). */
+   untuk menutup drawer (closeDrawer). Drawer juga tertutup saat
+   berpindah menu lewat show(). */
 #drawerBackdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40}
 nav#nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,85vw);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;z-index:50;box-shadow:0 0 24px rgba(15,23,42,.18)}
 nav#nav.open{transform:none}
-.drawer-head{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:18px 16px 14px;display:flex;align-items:center;gap:12px}
+.drawer-head{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:18px 16px 14px;display:flex;align-items:center;gap:12px}
 .drawer-head .zmark{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
 .drawer-head b{font-size:20px;display:block;line-height:1.1}
 .drawer-head .hbtn{margin-left:auto}
 .zmark{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
 .drawer-store{margin:12px 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc;font-size:14px;display:flex;gap:10px;align-items:center}
-.drawer-store .store-ic{width:42px;height:42px;border-radius:12px;background:#ccfbf1;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.drawer-store .store-ic{width:42px;height:42px;border-radius:12px;background:#dbeafe;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .drawer-store .store-ic svg{width:22px;height:22px;display:block}
 .drawer-store b{display:block;font-size:15px}
 .drawer-store small{color:var(--muted);display:block}
 .drawer-ver{text-align:center;color:var(--muted);font-size:12px;padding:4px 14px 14px}
-.navgroup{padding:12px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#64748b;text-transform:uppercase}
+.navgroup{padding:12px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#6b7280;text-transform:uppercase}
 button.menu + .navgroup{border-top:1px solid var(--line);margin-top:8px}
 nav#nav button.menu{white-space:nowrap;border:1px solid transparent;background:transparent;padding:11px 14px;border-radius:10px;cursor:pointer;text-align:left;font-size:15px;width:calc(100% - 16px);margin:1px 8px;display:flex;align-items:center;gap:10px;color:var(--ink)}
 nav#nav button.menu svg{width:20px;height:20px;display:block;flex:none}
 nav#nav button.menu[data-sec]::after{content:'›';margin-left:auto;color:#94a3b8;font-size:18px}
-nav#nav button.menu.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+nav#nav button.menu.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 nav#nav button.menu.active::after{color:#fff}
 .drawer-foot{margin-top:auto;padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.drawer-foot .ok{color:var(--teal);font-weight:600}
+.drawer-foot .ok{color:var(--blue);font-weight:600}
 .drawer-foot .foot-btns{display:flex;gap:8px;margin-top:8px}
 .drawer-store{cursor:pointer}
 .opsi-lain{margin:10px 0}
-.opsi-lain summary{cursor:pointer;font-weight:600;color:var(--teal);padding:10px 0;min-height:44px;display:flex;align-items:center}
+.opsi-lain summary{cursor:pointer;font-weight:600;color:var(--blue);padding:10px 0;min-height:44px;display:flex;align-items:center}
 .banner-belum-lunas{background:#dbeafe;color:#1e40af;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
 body.katalog-publik header,body.katalog-publik nav#nav,body.katalog-publik #bottomNav,body.katalog-publik #drawerBackdrop{display:none!important}
 body.katalog-publik{padding-bottom:12px}
@@ -181,16 +178,16 @@ section.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
 .card h3{margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat b{font-size:20px;display:block;color:var(--teal)} .stat span{color:var(--muted);font-size:12px}
+.stat b{font-size:20px;display:block;color:var(--blue)} .stat span{color:var(--muted);font-size:12px}
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:12px;margin:5px 0;font-size:16px;background:#fff;color:var(--ink)}
 label{font-size:13px;color:var(--muted);display:block;margin-top:4px}
 label input,label select{margin-top:4px}
 button{font-family:inherit}
-button.primary{background:var(--teal);color:#fff;border:0;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
+button.primary{background:var(--blue);color:#fff;border:0;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
 button.secondary{background:#eef2f6;border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--ink)}
 button.danger{background:var(--red);color:#fff;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px}
 button:disabled{opacity:.5;cursor:not-allowed}
-.btn-file{display:inline-block;padding:9px 14px;border-radius:10px;cursor:pointer;background:var(--teal);color:#fff;font-size:14px}
+.btn-file{display:inline-block;padding:9px 14px;border-radius:10px;cursor:pointer;background:var(--blue);color:#fff;font-size:14px}
 .btn-file input{display:none}
 .file-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .file-nama{font-size:13px;color:var(--muted)}
@@ -199,14 +196,14 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-a
 th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 
 /* --- Hero (salam) + kartu penjualan --- */
-.hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:0 0 20px 20px;padding:12px 16px;margin:-12px -12px 12px}
+.hero{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;border-radius:0 0 20px 20px;padding:12px 16px;margin:-12px -12px 12px}
 .hero-sub{margin:0;opacity:.92;font-size:15px}
 .sale-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sale-label{font-size:13px;color:var(--muted)}
 .sale-big{font-size:28px;font-weight:800;color:var(--ink);line-height:1.15}
 .sale-vs{font-size:13px;color:var(--green);font-weight:600}
 .sale-vs.down{color:var(--red)}
-.sale-ic{width:46px;height:46px;border-radius:14px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.sale-ic{width:46px;height:46px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .sale-ic svg{width:22px;height:22px;display:block}
 
 /* --- Tile statistik --- */
@@ -215,20 +212,16 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .tile-ic{font-size:19px;display:block;margin-bottom:2px}
 .tile-ic svg{width:20px;height:20px;display:block;margin:0 auto}
 .tile span{font-size:12px;color:var(--muted);display:block;line-height:1.2}
-.tile b{font-size:17px;display:block;color:var(--teal);margin-top:2px}
+.tile b{font-size:17px;display:block;color:var(--blue);margin-top:2px}
 
 /* --- Grafik 7 hari --- */
 .chart-wrap{display:flex;gap:6px}
 .chart-y{display:flex;flex-direction:column;justify-content:space-between;height:120px;font-size:10px;color:var(--muted);text-align:right;padding:2px 0 16px;flex:none;width:26px}
 .chartbar{flex:1;display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:8px}
 .chartcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.chartcol .bar{width:72%;background:linear-gradient(180deg,#14b8a6,#0f766e);border-radius:6px 6px 0 0;min-height:3px}
+.chartcol .bar{width:72%;background:linear-gradient(180deg,#3b82f6,#2563eb);border-radius:6px 6px 0 0;min-height:3px}
 .chartcol small{font-size:10px;color:var(--muted)}
 
-/* --- Jalan pintas (13 tombol) --- */
-.shortcut-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.shortcut-grid button{width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shortcut-grid button svg{width:20px;height:20px;vertical-align:-4px}
 
 /* --- Kasir --- */
 .kasir-head{display:flex;align-items:center;gap:8px}
@@ -241,7 +234,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .danger svg{width:16px;height:16px;vertical-align:-2px}
 .primary svg{width:17px;height:17px;vertical-align:-3px}
 .btn-file svg{width:16px;height:16px;vertical-align:-2px}
-.pill.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 .searchbar{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:0 6px 0 12px}
 .searchbar .sic{font-size:16px;color:var(--muted);flex:none}
 .searchbar .sic svg{width:18px;height:18px;display:block}
@@ -253,32 +246,32 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .prod-row b{font-size:15px}
 .prod-row small{color:var(--muted);font-size:12px}
 .prod-row small.red{color:var(--red);font-weight:600}
-.prod-row small.price{color:var(--teal);font-weight:700;font-size:13px}
-.prod-thumb{width:52px;height:52px;border-radius:12px;background:#ccfbf1;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;overflow:hidden}
+.prod-row small.price{color:var(--blue);font-weight:700;font-size:13px}
+.prod-thumb{width:52px;height:52px;border-radius:12px;background:#dbeafe;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;overflow:hidden}
 .prod-thumb svg{width:20px;height:20px}
 .prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .kat-thumb{width:28px;height:28px;object-fit:cover;border-radius:6px;vertical-align:middle}
-.qty-add{width:46px;height:46px;font-size:26px;line-height:1;border-radius:12px;border:2px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer;flex:none}
+.qty-add{width:46px;height:46px;font-size:26px;line-height:1;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;flex:none}
 .qty-ctl{display:flex;align-items:center;gap:6px;flex:none}
-.qty-ctl button{width:44px;height:44px;font-size:20px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:var(--teal)}
-.qty-badge{background:var(--teal);color:#fff;min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:10px;font-size:17px}
-.cart-bar{position:sticky;bottom:72px;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:14px 16px;font-size:16px;cursor:pointer;z-index:20;border-radius:16px;margin-top:10px;box-shadow:0 6px 18px rgba(15,118,110,.35)}
+.qty-ctl button{width:44px;height:44px;font-size:20px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:var(--blue)}
+.qty-badge{background:var(--blue);color:#fff;min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:10px;font-size:17px}
+.cart-bar{position:sticky;bottom:72px;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:14px 16px;font-size:16px;cursor:pointer;z-index:20;border-radius:16px;margin-top:10px;box-shadow:0 6px 18px rgba(59,130,246,.35)}
 .cart-ic{position:relative;font-size:20px}
 .cart-ic svg{width:20px;height:20px;display:block}
 .cart-badge{position:absolute;top:-9px;right:-11px;min-width:18px;height:18px;border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
 .cart-item:last-child{border-bottom:0}
-.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;background:#dcfce7}
-.badge.warn{background:#fef3c7} .badge.bad{background:#fee2e2}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;background:#22c55e;color:#111827}
+.badge.warn{background:#f7c948} .badge.bad{background:#fee2e2}
 /* --- Daftar Transaksi ala Griyo: kelompok per tanggal --- */
 .trx-grup{display:flex;justify-content:space-between;align-items:center;background:#e8eaed;padding:10px 14px;font-weight:700;font-size:14px;margin:12px -14px 0}
 .trx-grup:first-child{margin-top:0}
-.trx-grup-total{color:#0f766e}
+.trx-grup-total{color:#3b82f6}
 .trx-row{background:#fff;padding:12px 14px;border-bottom:1px solid #e8eaed;cursor:pointer;margin:0 -14px}
-.trx-row:active{background:#f0fdfa}
+.trx-row:active{background:#eff6ff}
 .trx-r1,.trx-r2,.trx-r3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .trx-r1{font-size:15px}
-.trx-biru{color:#0f766e;font-size:17px}
+.trx-biru{color:#3b82f6;font-size:17px}
 .trx-r2{margin-top:4px;font-size:15px}
 .trx-ringkas{color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%;text-align:right}
 .trx-r3{margin-top:4px}
@@ -286,12 +279,12 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .trx-hutang{color:#b45309;font-weight:700}
 .trx-rugi{color:#c5221f;font-weight:700}
 /* --- Detail Transaksi ala Griyo --- */
-.dhead{display:flex;align-items:center;gap:12px;background:#0f766e;color:#fff;padding:12px 14px;margin:-14px -14px 0;font-size:18px}
+.dhead{display:flex;align-items:center;gap:12px;background:#3b82f6;color:#fff;padding:12px 14px;margin:-14px -14px 0;font-size:18px}
 .dhead b{flex:1}
 .dhead-btn{background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px 8px}
 .dhead-btn svg{width:17px;height:17px;vertical-align:-3px}
 .dtop{display:flex;justify-content:space-between;gap:10px;background:#f1f3f4;padding:14px;margin:0 -14px}
-.dtop-total{color:#0f766e;font-size:26px;font-weight:700}
+.dtop-total{color:#3b82f6;font-size:26px;font-weight:700}
 .dkode{display:inline-block;background:#3c4043;color:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
 .ditems{padding:6px 0}
 .ditem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e8eaed;font-size:15px}
@@ -301,7 +294,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .nav-arrow{width:52px;height:52px;border-radius:12px;border:1px solid #dadce0;background:#fff;font-size:26px;color:#137333;cursor:pointer}
 .nav-arrow:disabled{opacity:.35;cursor:default}
 .detail-tabs{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid #dadce0;margin:12px -14px -14px}
-.detail-tab{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--teal);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.detail-tab{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--blue);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .detail-tab span{font-size:20px}
 .detail-tab span svg{width:17px;height:17px}
 .detail-tab.active{font-weight:700}
@@ -330,7 +323,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 #struk{font-family:monospace;white-space:pre-wrap;background:#fff;padding:16px;border:1px dashed #94a3b8;border-radius:12px}
 .notice{background:#fef9c3;border:1px solid #fde68a;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:14px}
 .checkrow{display:flex;gap:8px;align-items:center;font-size:14px} .checkrow input{width:auto;margin:0}
-.hr-block{margin:10px 0} .hr-title{font-size:14px;font-weight:600;margin-bottom:6px} .hr-hint{font-weight:400;color:#64748b;font-size:12px} .hr-row{display:flex;gap:6px;margin-bottom:6px;align-items:center} .hr-row input{flex:1;min-width:0;margin:0} .hr-x{flex:none}
+.hr-block{margin:10px 0} .hr-title{font-size:14px;font-weight:600;margin-bottom:6px} .hr-hint{font-weight:400;color:#6b7280;font-size:12px} .hr-row{display:flex;gap:6px;margin-bottom:6px;align-items:center} .hr-row input{flex:1;min-width:0;margin:0} .hr-x{flex:none}
 .pie{width:180px;height:180px;border-radius:50%;margin:10px 0}
 
 /* --- Pembayaran --- */
@@ -338,18 +331,18 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .payopt{border:2px solid #e2e8f0;border-radius:14px;padding:13px 4px;text-align:center;cursor:pointer;font-size:13px;background:#fff;color:var(--ink)}
 .payopt-ic{font-size:22px;display:block;margin-bottom:3px}
 .payopt-ic svg{width:20px;height:20px}
-.payopt.sel{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:700}
+.payopt.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700}
 .tunai-row{display:flex;gap:8px;align-items:center}
 .tunai-row input{flex:1;min-width:0}
 .tunai-row button{flex:none}
 .kembali-row{background:#dcfce7;color:#166534;border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;margin:10px 0;display:flex;justify-content:space-between}
 .pay-total{text-align:center;margin:14px 0 6px}
 .pay-total .lbl{color:var(--muted);font-size:14px}
-.pay-total .amt{font-size:34px;font-weight:800;color:var(--teal);line-height:1.15}
+.pay-total .amt{font-size:34px;font-weight:800;color:var(--blue);line-height:1.15}
 
 /* --- Login --- */
 .login-wrap{max-width:420px;margin:36px auto 0;text-align:center}
-.login-logo{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px}
+.login-logo{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px}
 .login-wrap h3{font-size:19px}
 .login-wrap p{color:var(--muted);font-size:14px}
 .login-wrap button.primary{width:100%;padding:13px;font-size:16px}
@@ -358,21 +351,21 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 #bottomNav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 #bottomNav button{flex:1;background:none;border:0;padding:8px 0 7px;cursor:pointer;font-size:12px;color:var(--muted)}
 #bottomNav button svg{width:22px;height:22px;display:block;margin:0 auto 2px}
-#bottomNav button.active{color:var(--teal);font-weight:700}
+#bottomNav button.active{color:var(--blue);font-weight:700}
 body.belum-login header,body.belum-login nav#nav,body.belum-login #bottomNav,body.belum-login #drawerBackdrop{display:none!important}
 
 /* --- Dark mode --- */
 body.dark{background:#0f172a;color:#e2e8f0}
 body.dark .card,body.dark nav,body.dark .tile,body.dark .menu-item,body.dark #struk,body.dark #bottomNav,body.dark .prod-row,body.dark .payopt,body.dark .pill,body.dark .searchbar{background:#1e293b;border-color:#334155;color:#e2e8f0}
 body.dark nav#nav button.menu{background:transparent;color:#e2e8f0}
-body.dark nav#nav button.menu.active{background:#0f766e;color:#fff}
+body.dark nav#nav button.menu.active{background:#3b82f6;color:#fff}
 body.dark input,body.dark select,body.dark textarea{background:#0f172a;color:#e2e8f0;border-color:#334155}
 body.dark button.secondary{background:#334155;color:#e2e8f0}
 body.dark th,body.dark td{border-color:#334155}
 body.dark .stat span,body.dark .prod-row small{color:#94a3b8}
 body.dark .drawer-store{background:#0f172a;border-color:#334155}
-body.dark .payopt.sel{background:#134e4a;border-color:#14b8a6;color:#5eead4}
-body.dark .pill.active{background:#0f766e;color:#fff}
+body.dark .payopt.sel{background:#1e3a8a;border-color:#2563eb;color:#bfdbfe}
+body.dark .pill.active{background:#3b82f6;color:#fff}
 body.dark .sale-big{color:#e2e8f0}
 body.dark .cart-item{border-color:#1e293b}
 body.dark .kembali-row{background:#14532d;color:#bbf7d0}
@@ -387,7 +380,6 @@ body.dark .menu-item{background:#1e293b}
   .sale-big{font-size:32px}
   .tiles{gap:10px}
   .tile b{font-size:21px}
-  .shortcut-grid{grid-template-columns:repeat(3,1fr)}
   .card{padding:16px}
   .pay-total .amt{font-size:38px}
 }
@@ -396,7 +388,6 @@ body.dark .menu-item{background:#1e293b}
   .hero{margin:-20px -20px 16px}
   .tiles{gap:12px}
   .tile b{font-size:22px}
-  .shortcut-grid{grid-template-columns:repeat(4,1fr)}
   .grid{grid-template-columns:repeat(4,1fr)}
 }
 @media print{header,nav,#bottomNav,.noprint{display:none!important} section{display:none} section#printArea{display:block}}
@@ -404,7 +395,7 @@ body.dark .menu-item{background:#1e293b}
 </head>
 <body>
 <header>
-  <div class="brand"><button class="burger" onclick="toggleDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class="brand-z"><img src="icon-192.png" alt="ZPOS" style="width:100%;height:100%;border-radius:10px;display:block"></span><span class="brand-name"><b id="namaTokoHead">ZPOS</b><br><small id="modeLabel">Memuat data…</small> <small id="userLabel"></small></span></div>
+  <div class="brand"><button class="burger" onclick="toggleDrawer()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class="brand-name"><small id="modeLabel">Memuat data…</small> <small id="userLabel"></small></span></div>
   <div style="display:flex;align-items:center;gap:6px"><span class="modebadge" id="modeBadge">Mode Contoh</span><span class="modebadge" id="offlineBadge" onclick="tampilkanAntreanOffline()" title="Status sinkronisasi — ketuk untuk melihat antrean" style="cursor:pointer">Online</span><button class="hbtn" onclick="toggleNotifPanel()" aria-label="Notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="bellBadge" class="bell-badge" style="display:none">0</span></button></div>
 </header>
 <div id="errBar"></div>
@@ -413,9 +404,9 @@ body.dark .menu-item{background:#1e293b}
 <div id="notifPanel" style="display:none;position:fixed;top:58px;right:10px;z-index:71;width:min(340px,calc(100vw - 20px))"></div>
 <div id="konfirmBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95" onclick="jawabKonfirm(false)"></div>
 <div id="konfirmBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:96;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div id="konfirmJudul" class="konfirm-judul"></div><div id="konfirmPesan" class="konfirm-pesan" style="white-space:pre-line"></div><div class="konfirm-tombol"><button class="secondary" onclick="jawabKonfirm(false)">Batal</button><button id="konfirmYa" class="danger" onclick="jawabKonfirm(true)">Ya, Hapus</button></div></div></div>
-<div id="scanModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Scan Barcode</div><div id="scanReader"></div><p style="color:#64748b;font-size:13px;margin:10px 0 0">Arahkan kamera ke barcode produk. Kamera belakang dipakai.</p><div class="konfirm-tombol"><button class="secondary" onclick="tutupScanKamera()">Batal</button></div></div></div>
+<div id="scanModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Scan Barcode</div><div id="scanReader"></div><p style="color:#6b7280;font-size:13px;margin:10px 0 0">Arahkan kamera ke barcode produk. Kamera belakang dipakai.</p><div class="konfirm-tombol"><button class="secondary" onclick="tutupScanKamera()">Batal</button></div></div></div>
 <div id="salinBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90" onclick="tutupSalinProduk()"></div>
-<div id="salinModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Salin produk dari cabang lain</div><div class="konfirm-pesan" style="white-space:pre-line">Pilih cabang sumber. Data master produk disalin TANPA stok — stok di cabang ini mulai 0. Produk yang namanya sudah ada di cabang ini dilewati.</div><label style="display:block;margin-top:10px">Cabang sumber <select id="salinCabangSumber" style="width:100%" onchange="isiDaftarSalinProduk(this.value)"></select></label><div id="salinJumlah" style="font-size:13px;color:#64748b;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="secondary" style="flex:1;padding:8px" onclick="aturSemuaSalin(true)">Pilih semua</button><button class="secondary" style="flex:1;padding:8px" onclick="aturSemuaSalin(false)">Hapus semua pilihan</button></div><div id="salinDaftar" style="max-height:220px;overflow-y:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:2px 10px"></div><div class="konfirm-tombol"><button class="secondary" onclick="tutupSalinProduk()">Batal</button><button class="primary" onclick="jalankanSalinProduk()">Salin</button></div></div></div>
+<div id="salinModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Salin produk dari cabang lain</div><div class="konfirm-pesan" style="white-space:pre-line">Pilih cabang sumber. Data master produk disalin TANPA stok — stok di cabang ini mulai 0. Produk yang namanya sudah ada di cabang ini dilewati.</div><label style="display:block;margin-top:10px">Cabang sumber <select id="salinCabangSumber" style="width:100%" onchange="isiDaftarSalinProduk(this.value)"></select></label><div id="salinJumlah" style="font-size:13px;color:#6b7280;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="secondary" style="flex:1;padding:8px" onclick="aturSemuaSalin(true)">Pilih semua</button><button class="secondary" style="flex:1;padding:8px" onclick="aturSemuaSalin(false)">Hapus semua pilihan</button></div><div id="salinDaftar" style="max-height:220px;overflow-y:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:2px 10px"></div><div class="konfirm-tombol"><button class="secondary" onclick="tutupSalinProduk()">Batal</button><button class="primary" onclick="jalankanSalinProduk()">Salin</button></div></div></div>
 <div id="infoBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90" onclick="tutupInfoModal()"></div>
 <div id="infoBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(360px,calc(100vw - 40px))"><div class="konfirm-card"><div id="infoJudul" class="konfirm-judul"></div><div id="infoPesan" class="konfirm-pesan" style="white-space:pre-line"></div><div class="konfirm-tombol"><button class="primary" onclick="tutupInfoModal()">Tutup</button></div></div></div>
 <div id="drawerBackdrop" onclick="closeDrawer()"></div>
@@ -446,14 +437,14 @@ body.dark .menu-item{background:#1e293b}
   <button class="menu" data-sec="promo" onclick="show('promo',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> Promo &amp; Member</button>
   <button class="menu" data-sec="pengguna" onclick="show('pengguna',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Pengguna &amp; Peran</button>
   <button class="menu" data-sec="pengaturan" onclick="show('pengaturan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Pengaturan</button>
-  <button class="menu" onclick="tampilInfoModal('Bantuan', 'ZPOS v4-46\nBantuan: lihat PANDUAN di folder proyek atau hubungi pemilik toko.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Bantuan</button>
-  <button class="menu" onclick="tampilInfoModal('Tentang', 'ZPOS v4-46\nSistem Informasi &amp; Kasir Toko.\nDibangun untuk Bos — Mahdi.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Tentang</button>
+  <button class="menu" onclick="tampilInfoModal('Bantuan', 'ZPOS v4-47\nBantuan: lihat PANDUAN di folder proyek atau hubungi pemilik toko.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Bantuan</button>
+  <button class="menu" onclick="tampilInfoModal('Tentang', 'ZPOS v4-47\nSistem Informasi &amp; Kasir Toko.\nDibangun untuk Bos — Mahdi.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Tentang</button>
   <div class="drawer-foot"><div id="drawerSync">Mode Contoh</div><div class="foot-btns"><button class="secondary" onclick="muatUlangManual()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Muat Ulang</button><button class="secondary" onclick="logout()">Keluar</button></div></div>
-  <div class="drawer-store" onclick="bukaProfilToko()"><span class="store-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b id="namaTokoDrawer">ZPOS</b><small id="drawerStoreRole">Kasir • v4-46</small></span><span style="margin-left:auto;color:#94a3b8;font-size:18px">›</span></div>
-  <div class="drawer-ver">ZPOS Kasir • v4-46</div>
+  <div class="drawer-store" onclick="bukaProfilToko()"><span class="store-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b id="namaTokoDrawer">ZPOS</b><small id="drawerStoreRole">Kasir • v4-47</small></span><span style="margin-left:auto;color:#94a3b8;font-size:18px">›</span></div>
+  <div class="drawer-ver">ZPOS Kasir • v4-47</div>
 </nav>
 <main>
-<div id="loading" style="position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:42px;height:42px;display:block"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><b style="font-size:18px">ZPOS</b><span style="color:#64748b;font-size:14px">Memuat data…</span></div>
+<div id="loading" style="position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:42px;height:42px;display:block"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><b style="font-size:18px">ZPOS</b><span style="color:#6b7280;font-size:14px">Memuat data…</span></div>
 <div id="loginBox" class="card login-wrap" style="display:none"><div class="login-logo"><img src="icon-192.png" alt="ZPOS" style="width:100%;height:100%;border-radius:20px;display:block"></div><h3>Masuk — ZPOS</h3><p>Masuk dengan akun toko (email + kata sandi). Akun dibuat di dashboard Supabase oleh pemilik toko.</p><p id="loginOfflineNote" style="display:none;color:#b45309">Perangkat sedang offline dan belum ada sesi login tersimpan — sambungkan internet untuk masuk pertama kali.</p><div class="flex"><input id="loginEmail" type="email" placeholder="Email" autocomplete="username"><input id="loginKataSandi" type="password" placeholder="Kata sandi" autocomplete="current-password"></div><button class="primary" onclick="doLogin()">Masuk</button></div>
 <div id="offlineAwal" class="card" style="display:none;max-width:420px;margin:40px auto;text-align:center"><h3>Butuh internet untuk pertama kali</h3><p>Aplikasi belum pernah dibuka saat online di perangkat ini, jadi belum ada salinan data. Sambungkan internet, buka aplikasi sekali — setelah itu kasir tetap bisa dipakai saat offline.</p><button class="primary" onclick="loadData()">Coba lagi</button></div>
 <div id="antreanBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90" onclick="tutupAntreanOffline()"></div>
@@ -464,8 +455,7 @@ body.dark .menu-item{background:#1e293b}
   </div>
   <div class="card sale-card"><div><span class="sale-label">Penjualan Hari Ini</span><div class="sale-big" id="heroOmzet">Rp0</div><div class="sale-vs" id="heroOmzetVs">—</div></div><div class="sale-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div></div>
   <div class="tiles" id="statTiles"></div>
-  <div class="card"><h3>Menu</h3><div id="menuKelompok"></div></div>
-  <div class="card"><h3>Grafik Penjualan 7 Hari Terakhir</h3><div class="chart-wrap"><div class="chart-y" id="chartY"></div><div id="chart7" style="flex:1;min-width:0"></div></div><div id="analitikBox" style="font-size:13px;color:#64748b;margin-top:8px"></div></div>
+  <div class="card"><h3>Grafik Penjualan 7 Hari Terakhir</h3><div class="chart-wrap"><div class="chart-y" id="chartY"></div><div id="chart7" style="flex:1;min-width:0"></div></div><div id="analitikBox" style="font-size:13px;color:#6b7280;margin-top:8px"></div></div>
   <div class="card" id="cardPemilik"><h3>Dashboard Pemilik — Per Cabang</h3><label>Pilih cabang <select id="cabangPilih" onchange="gantiCabangDashboard()"></select></label><div id="perCabangBox" style="margin-top:10px"></div></div>
   <div class="grid" id="stats"></div>
   <div class="card"><h3>Produk Terlaris</h3><div id="terlaris"></div></div>
@@ -492,7 +482,7 @@ body.dark .menu-item{background:#1e293b}
   <div id="kasirLangkah2" style="display:none">
   <div class="card" id="keranjangCard"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Keranjang</h3></div>
     <label>Pelanggan <select id="kasirPelanggan" onchange="pelangganDipilih()"></select></label>
-    <div id="kasirPelangganInfo" style="font-size:13px;color:#64748b"></div>
+    <div id="kasirPelangganInfo" style="font-size:13px;color:#6b7280"></div>
     <label id="kasirMejaWrap">Meja (bila mode meja aktif) <select id="kasirMeja"><option value="">— Tanpa meja —</option></select></label>
     <input type="hidden" id="kasirStatus" value="Selesai">
     <select id="kasirMetode" style="display:none"></select>
@@ -504,7 +494,7 @@ body.dark .menu-item{background:#1e293b}
     <label>Catatan Internal (tidak tampil di struk) <input id="kasirCatatanInternal" placeholder="Catatan internal kasir"></label>
     </details>
     <input type="hidden" id="kasirBayar" value="">
-    <div id="promoBox" style="font-size:13px;color:#0f766e;margin:6px 0"></div>
+    <div id="promoBox" style="font-size:13px;color:#3b82f6;margin:6px 0"></div>
     <div id="poinBox" style="font-size:13px;margin:6px 0"></div>
     <div id="cartTotal" style="font-weight:700;margin:10px 0"></div>
     <div class="flex noprint"><button class="primary" id="btnSimpanTrx" onclick="goCheckout()" style="flex:1;padding:14px;font-size:17px">KE PEMBAYARAN ›</button></div>
@@ -534,7 +524,7 @@ body.dark .menu-item{background:#1e293b}
 </section>
 
 <section id="daftar">
-<div class="card"><h3>Daftar Transaksi</h3><div class="flex"><input id="trxCari" placeholder="Cari ID / pelanggan / produk…" oninput="renderTrx()"><label style="display:flex;align-items:center;gap:4px;font-size:13px;color:#64748b">Dari <input id="trxDari" type="date" onchange="renderTrx()"></label><label style="display:flex;align-items:center;gap:4px;font-size:13px;color:#64748b">Sampai <input id="trxSampai" type="date" onchange="renderTrx()"></label></div><div id="trxTable" style="margin-top:10px"></div></div>
+<div class="card"><h3>Daftar Transaksi</h3><div class="flex"><input id="trxCari" placeholder="Cari ID / pelanggan / produk…" oninput="renderTrx()"><label style="display:flex;align-items:center;gap:4px;font-size:13px;color:#6b7280">Dari <input id="trxDari" type="date" onchange="renderTrx()"></label><label style="display:flex;align-items:center;gap:4px;font-size:13px;color:#6b7280">Sampai <input id="trxSampai" type="date" onchange="renderTrx()"></label></div><div id="trxTable" style="margin-top:10px"></div></div>
 </section>
 
 <section id="detailTrx">
@@ -620,7 +610,7 @@ body.dark .menu-item{background:#1e293b}
 <section id="stok">
 <div class="card"><h3>Stok — Cabang Aktif</h3><div id="stokTable"></div></div>
 <div class="card"><h3>Laporan Stok</h3><button class="secondary" onclick="muatLaporanStok()">Muat Laporan Stok</button><div id="lapStokBox" style="margin-top:10px"></div></div>
-<div class="card"><h3>Stok Opname</h3><p style="color:#64748b;font-size:14px">Hitung stok fisik, bandingkan dengan sistem. Selisih tercatat dan stok disesuaikan.</p>
+<div class="card"><h3>Stok Opname</h3><p style="color:#6b7280;font-size:14px">Hitung stok fisik, bandingkan dengan sistem. Selisih tercatat dan stok disesuaikan.</p>
 <label>Produk <select id="opProduk"></select></label>
 <div class="flex"><input id="opFisik" type="number" placeholder="Stok fisik"><input id="opKet" placeholder="Keterangan"></div>
 <button class="primary" onclick="simpanOpname()">Simpan Opname</button><div id="opnameTable" style="margin-top:12px"></div></div>
@@ -634,7 +624,7 @@ body.dark .menu-item{background:#1e293b}
 <div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Pemasok</h3><button class="primary" onclick="document.getElementById('pmId').value='';['pmNama','pmTelp','pmAlamat'].forEach(function(i){document.getElementById(i).value=''});var j=document.querySelector('#formPemasok h3');if(j)j.textContent='Tambah Pemasok';bukaForm('pembelian','formPemasok')">＋ Tambah Pemasok</button></div><div id="pemasokTable" style="margin-top:12px"></div></div>
 </div>
 <div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Pembelian</h3><button class="primary" onclick="baruPembelian()">＋ Pembelian Baru</button></div>
-<p style="color:#64748b;font-size:14px">Simpan sebagai DRAFT: stok belum bertambah, kas belum bergerak. Tekan PROSES: stok + pengeluaran + utang terbentuk sekaligus dan setelah itu tidak bisa diubah.</p>
+<p style="color:#6b7280;font-size:14px">Simpan sebagai DRAFT: stok belum bertambah, kas belum bergerak. Tekan PROSES: stok + pengeluaran + utang terbentuk sekaligus dan setelah itu tidak bisa diubah.</p>
 <div id="pembelianTable" style="margin-top:12px"></div>
 </div>
 <div class="card form-view" id="formPembelian"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Pembelian Baru</h3></div>
@@ -682,21 +672,21 @@ body.dark .menu-item{background:#1e293b}
 </section>
 
 <section id="utang">
-<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Utang Pemasok</h3><button class="primary" onclick="document.getElementById('cicilNominal').value='';document.getElementById('cicilKet').value='';bukaForm('utang','formCicil')">＋ Cicil Utang</button></div><p style="color:#64748b;font-size:14px">Utang terbentuk otomatis saat pembelian diproses dengan sisa bayar &gt; 0.</p><div id="utangTable"></div></div>
+<div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Utang Pemasok</h3><button class="primary" onclick="document.getElementById('cicilNominal').value='';document.getElementById('cicilKet').value='';bukaForm('utang','formCicil')">＋ Cicil Utang</button></div><p style="color:#6b7280;font-size:14px">Utang terbentuk otomatis saat pembelian diproses dengan sisa bayar &gt; 0.</p><div id="utangTable"></div></div>
 <div class="card form-view" id="formCicil"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Cicil Utang</h3></div><label>Utang <select id="cicilUtangId"></select></label><div class="flex"><input id="cicilNominal" type="text" inputmode="decimal" placeholder="Nominal cicilan (Rp)" oninput="formatUangInput(this)"><input id="cicilKet" placeholder="Keterangan"></div><button class="primary" onclick="cicilUtang()">Simpan Cicilan</button></div>
 </section>
 
 <section id="pelanggan">
 <div class="card form-view" id="formPelanggan"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Pelanggan</h3></div><input id="plId" type="hidden"><div class="flex"><input id="plNama" placeholder="Nama *"><input id="plTelp" placeholder="Telepon / WA"><input id="plAlamat" placeholder="Alamat"><input id="plLahir" type="date" placeholder="Tanggal lahir"></div><button class="primary" onclick="simpanPelanggan()">Simpan Pelanggan</button> <button class="secondary" onclick="resetPelanggan()">Batal</button></div>
 <div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Pelanggan &amp; Piutang</h3><button class="primary" onclick="resetPelanggan();bukaForm('pelanggan')">＋ Tambah Pelanggan</button></div><label class="checkrow"><input id="plFilterPiutang" type="checkbox" onchange="renderPelanggan()"> Hanya yang berpiutang</label><div id="pelangganTable" style="margin-top:10px"></div></div>
-<div class="card list-view"><h3>Poin Pelanggan</h3><p style="color:#64748b;font-size:14px">Koreksi manual hanya untuk Admin.</p>
+<div class="card list-view"><h3>Poin Pelanggan</h3><p style="color:#6b7280;font-size:14px">Koreksi manual hanya untuk Admin.</p>
 <label>Pelanggan <select id="poinPelanggan"></select></label>
 <div class="flex"><input id="poinJumlah" type="number" placeholder="Jumlah poin (+ tambah / - kurangi)"><input id="poinKet" placeholder="Keterangan koreksi"></div>
 <button class="primary" onclick="koreksiPoin()">Simpan Koreksi Poin</button> <button class="secondary" onclick="muatRiwayatPoin()">Lihat Riwayat Poin</button>
 <div id="riwayatPoinBox" style="margin-top:10px"></div></div>
 <div class="card list-view"><h3>Tagihan Gabungan</h3><label>Pelanggan <select id="tagihanPelanggan"></select></label><button class="primary" onclick="tagihanGabungan()">Buat Tagihan Gabungan</button><div id="tagihanBox" style="margin-top:10px"></div></div>
-<div class="card list-view"><h3>Pengingat Piutang (Jatuh Tempo)</h3><p style="color:#64748b;font-size:14px">Piutang yang transaksi tertuanya sudah lewat batas jatuh tempo (default 7 hari, atur di Pengaturan).</p><button class="primary" onclick="muatPengingatPiutang()">Muat Pengingat Piutang</button><div id="pengingatBox" style="margin-top:10px"></div></div>
-<div class="card list-view"><h3>Pelanggan Lama Tidak Datang (Win-back)</h3><p style="color:#64748b;font-size:14px">Pelanggan yang terakhir belinya lebih dari 30 hari lalu — cocok dihubungi lagi.</p><div id="winbackBox"></div></div>
+<div class="card list-view"><h3>Pengingat Piutang (Jatuh Tempo)</h3><p style="color:#6b7280;font-size:14px">Piutang yang transaksi tertuanya sudah lewat batas jatuh tempo (default 7 hari, atur di Pengaturan).</p><button class="primary" onclick="muatPengingatPiutang()">Muat Pengingat Piutang</button><div id="pengingatBox" style="margin-top:10px"></div></div>
+<div class="card list-view"><h3>Pelanggan Lama Tidak Datang (Win-back)</h3><p style="color:#6b7280;font-size:14px">Pelanggan yang terakhir belinya lebih dari 30 hari lalu — cocok dihubungi lagi.</p><div id="winbackBox"></div></div>
 </section>
 
 <section id="meja">
@@ -735,7 +725,7 @@ body.dark .menu-item{background:#1e293b}
 <div class="form-view" id="formBahan"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah Bahan Baku</h3></div><div class="flex"><input id="bNama" placeholder="Nama bahan *"><input id="bSatuan" placeholder="Satuan (kg / liter / pcs)"><input id="bStok" type="number" placeholder="Stok"><input id="bHarga" type="text" inputmode="decimal" placeholder="Harga per satuan" oninput="formatUangInput(this)"><input id="bMin" type="number" placeholder="Stok minimum" value="5"></div><button class="primary" onclick="simpanBahan()">Simpan Bahan</button></div>
 <div class="list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Bahan Baku</h3><button class="primary" onclick="['bNama','bSatuan','bStok','bHarga'].forEach(function(i){document.getElementById(i).value=''});bukaForm('master','formBahan')">＋ Tambah Bahan</button></div><div id="bahanTable" style="margin-top:10px"></div></div>
 </div>
-<div class="card list-view"><h3>Resep &amp; HPP Kalkulator</h3><p style="color:#64748b;font-size:14px">Harga modal produk dihitung otomatis dari resep, dan stok bahan berkurang saat produk terjual.</p>
+<div class="card list-view"><h3>Resep &amp; HPP Kalkulator</h3><p style="color:#6b7280;font-size:14px">Harga modal produk dihitung otomatis dari resep, dan stok bahan berkurang saat produk terjual.</p>
 <label>Produk <select id="resepProduk" onchange="renderBahan()"></select></label>
 <div class="flex"><select id="resepBahan"></select><input id="resepQty" type="number" step="0.01" placeholder="Qty pakai per produk"></div>
 <button class="primary" onclick="tambahResepRow()">Tambah ke Resep</button>
@@ -744,7 +734,7 @@ body.dark .menu-item{background:#1e293b}
 </section>
 
 <section id="katalog">
-<div class="card form-view" id="formKatalog"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Katalog</h3></div><p style="color:#64748b;font-size:14px">Katalog dibuka lewat tautan publik — pelanggan tidak perlu aplikasi.</p>
+<div class="card form-view" id="formKatalog"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Katalog</h3></div><p style="color:#6b7280;font-size:14px">Katalog dibuka lewat tautan publik — pelanggan tidak perlu aplikasi.</p>
 <input id="ktgId" type="hidden"><input id="ktgNama" placeholder="Nama katalog *">
 <label class="checkrow"><input id="ktgGambar" type="checkbox" checked> Tampilkan gambar</label>
 <label class="checkrow"><input id="ktgHarga" type="checkbox" checked> Tampilkan harga</label>
@@ -767,7 +757,7 @@ body.dark .menu-item{background:#1e293b}
 <div class="flex"><input id="prmHari" placeholder="Hari berlaku (mis. Senin,Selasa)"><input id="prmCabang" placeholder="Cabang ID (kosong = semua cabang)"></div>
 <button class="primary" onclick="simpanPromo()">Simpan Promo</button> <button class="secondary" onclick="resetPromo()">Batal</button></div>
 <div class="card list-view"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">Daftar Promo</h3><button class="primary" onclick="resetPromo();bukaForm('promo')">＋ Tambah Promo</button></div><div id="promoTable"></div></div>
-<div class="card list-view"><h3>Tier Member</h3><p style="color:#64748b;font-size:14px">Tier dihitung otomatis dari TotalBeli pelanggan.</p><div id="tierTable"></div>
+<div class="card list-view"><h3>Tier Member</h3><p style="color:#6b7280;font-size:14px">Tier dihitung otomatis dari TotalBeli pelanggan.</p><div id="tierTable"></div>
 <div class="flex"><input id="tierNama" placeholder="Nama tier (mis. Silver)"><input id="tierMin" type="text" inputmode="decimal" placeholder="Min total beli (Rp)" oninput="formatUangInput(this)"><input id="tierDiskon" type="number" placeholder="Diskon (%)"><input id="tierManfaat" placeholder="Manfaat tier"></div><button class="secondary" onclick="catatTier()">Simpan Tier</button></div>
 <div class="card list-view"><h3>Ulang Tahun Bulan Ini — Promo Ulang Tahun</h3><div id="ulangTahunBox"></div></div>
 </section>
@@ -785,7 +775,7 @@ body.dark .menu-item{background:#1e293b}
 </section>
 
 <section id="laporbos">
-<div class="card"><h3>Lapor Bos</h3><p style="color:#64748b;font-size:14px">Pratinjau laporan dulu, lalu kirim manual. Nomor HP tujuan tanpa “+” (isi di Pengaturan &gt; Nomor WhatsApp Pemilik).</p>
+<div class="card"><h3>Lapor Bos</h3><p style="color:#6b7280;font-size:14px">Pratinjau laporan dulu, lalu kirim manual. Nomor HP tujuan tanpa “+” (isi di Pengaturan &gt; Nomor WhatsApp Pemilik).</p>
 <div class="flex"><label>Tanggal <input id="lbTanggal" type="date"></label><label>Cabang <select id="lbCabang"></select></label><label>Mode <select id="lbMode"><option value="rekap">Rekap</option><option value="detail">Detail</option></select></label></div>
 <button class="primary" onclick="pratinjauLaporBos()">Pratinjau Laporan</button>
 <pre id="lbPreview" style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:10px"></pre>
@@ -793,7 +783,7 @@ body.dark .menu-item{background:#1e293b}
 </section>
 
 <section id="pengguna">
-<div class="card form-view" id="formPengguna"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Pengguna</h3></div><p style="color:#64748b;font-size:14px">Admin bisa semua menu. Kasir hanya Home, Transaksi Baru, dan Pelanggan &amp; Piutang (plus batas izin di bawah). Akun login (email + kata sandi) dibuat di dashboard Supabase; email di sini harus sama dengan email akun tersebut.</p>
+<div class="card form-view" id="formPengguna"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><button class="secondary" onclick="kembali()">← Kembali</button><h3 style="margin:0">Tambah / Edit Pengguna</h3></div><p style="color:#6b7280;font-size:14px">Admin bisa semua menu. Kasir hanya Home, Transaksi Baru, dan Pelanggan &amp; Piutang (plus batas izin di bawah). Akun login (email + kata sandi) dibuat di dashboard Supabase; email di sini harus sama dengan email akun tersebut.</p>
 <input id="uId" type="hidden"><div class="flex"><input id="uNama" placeholder="Nama pengguna *"><input id="uEmail" type="email" placeholder="Email akun login *"><select id="uPeran"><option>Kasir</option><option>Admin</option></select><select id="uCabang"><option value="">— Semua cabang —</option></select>
 <select id="uAkses"><option>Tidak dibatasi</option><option>1 Jam</option><option>3 Jam</option><option>Hari ini</option><option>7 Hari</option><option>30 Hari</option></select></div>
 <h4>Izin Granular</h4><div id="izinBox" class="flex"></div>
@@ -821,7 +811,7 @@ body.dark .menu-item{background:#1e293b}
 <button class="primary" onclick="simpanPengaturan()" style="margin-top:12px">Simpan Profil Toko</button></div>
 <div class="card list-view"><h3>Pengaturan Operasional</h3>
 <label>Target Omzet Harian (Rp) <input id="sTarget" type="text" inputmode="decimal" oninput="formatUangInput(this)"></label>
-<label>Cabang Aktif <select id="sCabangAktif"></select><small id="sCabangTerkunciKet" style="display:none;color:#64748b">Terkunci ke cabang Anda</small></label>
+<label>Cabang Aktif <select id="sCabangAktif"></select><small id="sCabangTerkunciKet" style="display:none;color:#6b7280">Terkunci ke cabang Anda</small></label>
 <label>Nomor WhatsApp Pemilik (format 628xx tanpa +) <input id="sWa" placeholder="62812xxxx"></label>
 <label>Batas Jatuh Tempo Piutang (hari) <input id="sJatuhTempo" type="number" value="7"></label>
 <div class="flex">
@@ -851,7 +841,7 @@ body.dark .menu-item{background:#1e293b}
 
 <section id="printArea"><div id="strukPrint"></div></section>
 
-<section id="katalogPublik" style="display:none"><div class="card"><div id="katalogPublikBody"><p style="color:#64748b">Memuat katalog…</p></div></div></section>
+<section id="katalogPublik" style="display:none"><div class="card"><div id="katalogPublikBody"><p style="color:#6b7280">Memuat katalog…</p></div></div></section>
 </main>
 <nav id="bottomNav">
   <button class="active" data-sec="dashboard" onclick="show('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Beranda</button>

@@ -10,7 +10,7 @@
 // - Naikkan CACHE_NAME setiap kali app shell berubah.
 // ============================================================
 
-var CACHE_NAME = 'zho-pos-v4-49';
+var CACHE_NAME = 'zho-pos-v4-50';
 
 var APP_SHELL = [
   './',

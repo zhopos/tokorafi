@@ -762,9 +762,11 @@ async function muatUlangManual() {
 }
 
 /* ---------- STATUS OFFLINE + ANTREAN + SINKRONISASI OTOMATIS ----------
-   Badge di header selalu menunjukkan status: "Online" (biru) atau
-   "Offline — N menunggu diunggah" (kuning; merah bila ada yang gagal).
-   Ketuk badge -> daftar antrean (jenis + waktu + ringkasan) dan, bila ada
+   Titik status di header (v4-48, tanpa teks) menunjukkan status lewat
+   warna: hijau #22c55e = online + antrean kosong; oranye #d97706 = ada
+   antrean menunggu diunggah (online maupun offline); merah #dc2626 =
+   offline dan ada yang gagal. Info teksnya disimpan di atribut title.
+   Ketuk titik -> daftar antrean (jenis + waktu + ringkasan) dan, bila ada
    yang gagal, daftar "Gagal disinkronkan" + tombol "Coba lagi" per entri
    dan "Coba lagi semua". Sinkronisasi jalan otomatis saat event 'online'
    dan setiap kali aplikasi dibuka dalam keadaan online. */
@@ -774,17 +776,14 @@ async function perbaruiIndikatorOffline() {
   try { if (DB.statusOffline) st = await DB.statusOffline(); } catch (e) {}
   var gagal = (st.gagal || []).length;
   if (st.offline) {
-    badge.textContent = gagal > 0 ? ('Offline — ' + st.jumlah + ' menunggu • ' + gagal + ' gagal') : ('Offline — ' + st.jumlah + ' menunggu diunggah');
+    badge.title = gagal > 0 ? ('Offline — ' + st.jumlah + ' menunggu • ' + gagal + ' gagal') : ('Offline — ' + st.jumlah + ' menunggu diunggah');
     badge.style.background = gagal > 0 ? '#dc2626' : '#d97706';
-    badge.style.color = '#fff';
   } else if (st.jumlah > 0) {
-    badge.textContent = 'Online — ' + st.jumlah + ' menunggu diunggah';
+    badge.title = 'Online — ' + st.jumlah + ' menunggu diunggah';
     badge.style.background = '#d97706';
-    badge.style.color = '#fff';
   } else {
-    badge.textContent = 'Online';
-    badge.style.background = '';
-    badge.style.color = '';
+    badge.title = 'Online';
+    badge.style.background = '#22c55e';
   }
   var ds = document.getElementById('drawerSync');
   if (ds && !DB.isSample) {
@@ -1057,9 +1056,9 @@ function renderAll() {
   vsEl.textContent = (pct >= 0 ? '+' : '') + pct + '% vs kemarin';
   vsEl.classList.toggle('down', pct < 0);
   document.getElementById('heroUser').textContent = currentUser ? ('Halo, ' + currentUser.nama + ' — selamat berjualan hari ini.') : 'Selamat berjualan hari ini.';
-  var dr = document.getElementById('drawerStoreRole'); if (dr) dr.textContent = currentUser ? (currentUser.nama + ' • v4-47') : 'Kasir • v4-47';
+  var dr = document.getElementById('drawerStoreRole'); if (dr) dr.textContent = currentUser ? (currentUser.nama + ' • v4-48') : 'Kasir • v4-48';
   var bb = document.getElementById('bellBadge');
-  if (bb) { var sm = Number(r.stokMenipis || 0); bb.style.display = sm > 0 ? 'flex' : 'none'; bb.textContent = sm > 99 ? '99+' : String(sm); }
+  if (bb) { var sm = Number(r.stokMenipis || 0); bb.style.display = sm > 0 ? 'block' : 'none'; }
   isiNotifPanel();
   document.getElementById('statTiles').innerHTML = [
     [ikon('cart', 20), 'Transaksi', r.jumlahTrxHariIni || 0], [ikon('box', 20), 'Produk', (DATA.produk || []).filter(function (p) { return produkAktif(p) && milikCabangSesi(p); }).length],

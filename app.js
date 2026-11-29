@@ -686,7 +686,7 @@ async function loadData() {
       }
       currentUser = sesi;
       try { sessionStorage.setItem('pos_user', JSON.stringify(sesi)); } catch (e) {}
-      document.getElementById('userLabel').textContent = '• ' + sesi.nama + (sesi.peran ? ' - ' + sesi.peran : '');
+      document.getElementById('userLabel').innerHTML = '• <span class="nama-user">' + esc(sesi.nama) + '</span>' + (sesi.peran ? ' - ' + esc(sesi.peran) : '');
     }
     var d = await withTimeout(DB.loadAll(), 20000, 'Server tidak menjawab dalam 20 detik. Periksa koneksi internet, lalu muat ulang halaman.');
     DATA = Object.assign(DATA, d || {});
@@ -724,7 +724,6 @@ function selesaiMuatData() {
     try { var pr = DB.pastikanUmumCabang(cabangSesiId()); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
     var p = DATA.pengaturan || {};
     var nd = document.getElementById('namaTokoDrawer'); if (nd) nd.textContent = p.NamaToko || 'ZPOS';
-    var ht = document.getElementById('heroToko'); if (ht) ht.textContent = p.NamaToko || 'ZPOS';
     document.body.classList.toggle('dark', p.ModeGelap === 'YA');
     lastSyncAt = new Date();
     setModeLabel();
@@ -741,7 +740,7 @@ function selesaiMuatData() {
       return;
     }
     currentUser = saved || currentUser;
-    if (currentUser) document.getElementById('userLabel').textContent = '• ' + currentUser.nama + (currentUser.peran ? ' - ' + currentUser.peran : '');
+    if (currentUser) document.getElementById('userLabel').innerHTML = '• <span class="nama-user">' + esc(currentUser.nama) + '</span>' + (currentUser.peran ? ' - ' + esc(currentUser.peran) : '');
     document.getElementById('loginBox').style.display = 'none';
     document.body.classList.remove('belum-login');
     var oa = document.getElementById('offlineAwal'); if (oa) oa.style.display = 'none';
@@ -866,7 +865,7 @@ async function doLogin() {
     // dikosongkan (setCabangSesi('')) supaya memakai Cabang Aktif global —
     // selesaiMuatData() nanti mengisinya dari cabangAktifId() setelah data dimuat.
     try { DB.setCabangSesi(cabangTerkunci() ? cabangSesiId() : ''); } catch (e) {}
-    document.getElementById('userLabel').textContent = '• ' + res.nama + (res.peran ? ' - ' + res.peran : '');
+    document.getElementById('userLabel').innerHTML = '• <span class="nama-user">' + esc(res.nama) + '</span>' + (res.peran ? ' - ' + esc(res.peran) : '');
     document.getElementById('loginBox').style.display = 'none';
     document.body.classList.remove('belum-login');
     document.querySelectorAll('main section').forEach(function (s) { s.style.display = ''; });
@@ -1055,8 +1054,7 @@ function renderAll() {
   var vsEl = document.getElementById('heroOmzetVs');
   vsEl.textContent = (pct >= 0 ? '+' : '') + pct + '% vs kemarin';
   vsEl.classList.toggle('down', pct < 0);
-  document.getElementById('heroUser').textContent = currentUser ? ('Halo, ' + currentUser.nama + ' — selamat berjualan hari ini.') : 'Selamat berjualan hari ini.';
-  var dr = document.getElementById('drawerStoreRole'); if (dr) dr.textContent = currentUser ? (currentUser.nama + ' • v4-48') : 'Kasir • v4-48';
+  var dr = document.getElementById('drawerStoreRole'); if (dr) dr.textContent = currentUser ? (currentUser.nama + ' • v4-49') : 'Kasir • v4-49';
   var bb = document.getElementById('bellBadge');
   if (bb) { var sm = Number(r.stokMenipis || 0); bb.style.display = sm > 0 ? 'block' : 'none'; }
   isiNotifPanel();
@@ -3714,7 +3712,7 @@ function renderPieTopProduct(baris, dari, sampai) {
   // terakhir — ONGKIR 1/13 jadi 32%).
   var sisaQty = totalQty - top.reduce(function (a, t) { return a + t.qty; }, 0);
   if (sisaQty > 0) top.push({ nama: 'Lainnya', qty: sisaQty });
-  var warna = ['#3b82f6', '#2563eb', '#60a5fa', '#93c5fd', '#bfdbfe', '#94a3b8'];
+  var warna = ['#ed6d26', '#36454f', '#d95a18', '#79818f', '#9ca3af', '#94a3b8'];
   // Largest-remainder: bagi sisa pembulatan ke item dengan sisa desimal
   // terbesar, bukan ke item terakhir — total tepat 100%.
   var mentah = top.map(function (t) { return t.qty / totalQty * 100; });

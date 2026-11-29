@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3b82f6">
+<meta name="theme-color" content="#36454f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,22 +15,23 @@
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 /* ============================================================
-   ZPOS v4 — mobile-first, clean & professional (Biru KASA POS)
+   ZPOS v4 — mobile-first, clean & professional (Charcoal + Oren)
    Base = ponsel (~360px). Tablet/desktop via min-width.
    ============================================================ */
 *{box-sizing:border-box}
-:root{--blue:#3b82f6;--blue2:#2563eb;--blue-d:#1e40af;--blue-soft:#eff6ff;--gold:#b45309;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f2f4f7;--card:#fff;--red:#dc2626;--green:#22c55e}
+:root{--oren:#ed6d26;--oren2:#d95a18;--oren-d:#9a3412;--oren-soft:#fff1e8;--gold:#b45309;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#e9eaee;--card:#fff;--red:#dc2626;--green:#22c55e}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:78px;font-size:15px;line-height:1.45}
 h3{font-size:16px;margin:0 0 10px}
 h4{font-size:15px;margin:14px 0 8px}
 p{margin:0 0 8px}
 
-/* --- Header (blue gradient, seperti mockup) --- */
-header{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px}
+/* --- Header (charcoal solid, seperti mockup) --- */
+header{background:#36454f;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;gap:8px}
 header small{opacity:.92;font-size:12px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
 .brand-name{line-height:1.15;white-space:nowrap}
+.nama-user{color:#ed6d26;font-weight:700}
 .burger{background:rgba(255,255,255,.18);color:#fff;border:0;font-size:20px;line-height:1;padding:8px 11px;border-radius:10px;cursor:pointer}
 .hbtn{background:rgba(255,255,255,.18);color:#fff;border:0;font-size:15px;padding:8px 10px;border-radius:10px;cursor:pointer;position:relative}
 .hbtn svg{width:22px;height:22px;display:block}
@@ -42,30 +43,30 @@ header small{opacity:.92;font-size:12px}
 /* --- Halaman daftar / detail (form tersembunyi sampai dibuka) --- */
 .form-view{display:none}
 /* Daftar produk ala Griyo */
-.countbar{background:var(--blue);color:#fff;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}
+.countbar{background:var(--oren);color:#fff;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}
 .plist{border-top:1px solid var(--line)}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .prow:active{background:#f8fafc}
 .prow .pinfo b{font-size:16px;display:block}
 .prow .pinfo span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
 .prow .pharga{text-align:right;flex:none}
-.prow .pharga b{color:#3b82f6;font-size:17px;display:block}
+.prow .pharga b{color:#ed6d26;font-size:17px;display:block}
 .prow .pharga span{color:var(--muted);font-size:13px;display:block;margin-top:2px}
 /* --- Baris total produk (v4-34): selebar tabel produk --- */
 .tambah-row>.primary{flex:1}
 .tambah-row>.secondary{flex:none}
-.totalbar{background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:9px 12px;display:flex;margin-bottom:10px}
+.totalbar{background:#fff1e8;border:1px solid #fed7aa;border-radius:10px;padding:9px 12px;display:flex;margin-bottom:10px}
 .totalbar>div{flex:1;text-align:center;min-width:0}
-.totalbar>div+div{border-left:1px solid #dbeafe}
+.totalbar>div+div{border-left:1px solid #fed7aa}
 .totalbar span{display:block;font-size:12px;color:var(--muted)}
 .totalbar b{display:block;font-size:14px;margin-top:2px;white-space:nowrap}
-.totalbar .lab b{color:#3b82f6}
+.totalbar .lab b{color:#ed6d26}
 /* --- Panel dropdown (v4-34): menu Lainnya + filter grup --- */
 .dropdown-panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);margin-top:8px;max-height:260px;overflow-y:auto}
 .dropdown-panel .drop-item{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
 .dropdown-panel .drop-item:last-child{border-bottom:0}
 .dropdown-panel .drop-item:active{background:#f8fafc}
-.dropdown-panel .drop-item.aktif{color:#3b82f6;font-weight:700}
+.dropdown-panel .drop-item.aktif{color:#ed6d26;font-weight:700}
 /* --- Modal scan barcode (v4-34) --- */
 #scanReader{width:100%;min-height:220px;background:#0f172a;border-radius:12px;overflow:hidden}
 #scanReader video{width:100%!important;height:auto!important}
@@ -83,7 +84,7 @@ header small{opacity:.92;font-size:12px}
 .checkrow input{width:auto;margin:0}
 /* Gambar produk di halaman detail */
 .gambar-box{width:150px;height:150px;border:1.5px solid #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#94a3b8;margin:6px auto;overflow:hidden;background:#f8fafc}
-.gambar-box svg{width:48px;height:48px;color:#3b82f6;display:block}
+.gambar-box svg{width:48px;height:48px;color:#ed6d26;display:block}
 /* --- Popup konfirmasi (modal di dalam aplikasi) --- */
 .konfirm-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 12px 40px rgba(15,23,42,.28)}
 .konfirm-judul{font-weight:700;font-size:17px;margin-bottom:8px}
@@ -94,23 +95,23 @@ header small{opacity:.92;font-size:12px}
 .rank-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .rank-row:last-child{border-bottom:0}
 .rank-badge{flex:none;width:26px;height:26px;border-radius:50%;background:#e2e8f0;color:#475569;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.rank-badge.rank-1{background:#3b82f6;color:#fff}
+.rank-badge.rank-1{background:#ed6d26;color:#fff}
 .rank-nama{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .rank-nilai{flex:none;text-align:right;font-size:13px;color:#475569;white-space:nowrap}
-.rank-nilai b{color:#3b82f6}
+.rank-nilai b{color:#ed6d26}
 .rank-kosong{font-size:14px;color:#6b7280}
 .target-angka{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:#334155}
-.target-persen{font-size:20px;color:#3b82f6}
+.target-persen{font-size:20px;color:#ed6d26}
 .target-bar{background:#e2e8f0;height:12px;border-radius:999px;overflow:hidden;margin-top:10px}
-.target-isi{background:#3b82f6;height:12px;border-radius:999px}
+.target-isi{background:#ed6d26;height:12px;border-radius:999px}
 .target-sisa{font-size:13px;color:#6b7280;margin-top:8px}
 /* --- Popup notif (toast modern) --- */
 #errBar{display:none;position:fixed;top:60px;left:0;right:0;z-index:80;pointer-events:none;padding:0 12px}
-.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;max-width:480px;margin:0 auto 8px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px;animation:toastMasuk .25s ease}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;max-width:480px;margin:0 auto 8px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--oren);border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:12px;animation:toastMasuk .25s ease}
 .toast.sukses{border-left-color:#22c55e}
 .toast.error{border-left-color:#dc2626}
 .toast.keluar{opacity:0;transform:translateY(-6px);transition:all .3s ease}
-.t-ic{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;background:var(--blue)}
+.t-ic{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;background:var(--oren)}
 .toast.sukses .t-ic{background:#22c55e}
 .toast.error .t-ic{background:#dc2626}
 .t-body{flex:1;min-width:0}
@@ -144,13 +145,13 @@ header small{opacity:.92;font-size:12px}
 #drawerBackdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:40}
 nav#nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,85vw);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;z-index:50;box-shadow:0 0 24px rgba(15,23,42,.18)}
 nav#nav.open{transform:none}
-.drawer-head{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:18px 16px 14px;display:flex;align-items:center;gap:12px}
+.drawer-head{background:#36454f;color:#fff;padding:18px 16px 14px;display:flex;align-items:center;gap:12px}
 .drawer-head .zmark{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
 .drawer-head b{font-size:20px;display:block;line-height:1.1}
 .drawer-head .hbtn{margin-left:auto}
 .zmark{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
 .drawer-store{margin:12px 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc;font-size:14px;display:flex;gap:10px;align-items:center}
-.drawer-store .store-ic{width:42px;height:42px;border-radius:12px;background:#dbeafe;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.drawer-store .store-ic{width:42px;height:42px;border-radius:12px;background:#fff1e8;color:var(--oren);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .drawer-store .store-ic svg{width:22px;height:22px;display:block}
 .drawer-store b{display:block;font-size:15px}
 .drawer-store small{color:var(--muted);display:block}
@@ -160,15 +161,15 @@ button.menu + .navgroup{border-top:1px solid var(--line);margin-top:8px}
 nav#nav button.menu{white-space:nowrap;border:1px solid transparent;background:transparent;padding:11px 14px;border-radius:10px;cursor:pointer;text-align:left;font-size:15px;width:calc(100% - 16px);margin:1px 8px;display:flex;align-items:center;gap:10px;color:var(--ink)}
 nav#nav button.menu svg{width:20px;height:20px;display:block;flex:none}
 nav#nav button.menu[data-sec]::after{content:'›';margin-left:auto;color:#94a3b8;font-size:18px}
-nav#nav button.menu.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav#nav button.menu.active{background:var(--oren);color:#fff;border-color:var(--oren)}
 nav#nav button.menu.active::after{color:#fff}
 .drawer-foot{margin-top:auto;padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.drawer-foot .ok{color:var(--blue);font-weight:600}
+.drawer-foot .ok{color:var(--oren);font-weight:600}
 .drawer-foot .foot-btns{display:flex;gap:8px;margin-top:8px}
 .drawer-store{cursor:pointer}
 .opsi-lain{margin:10px 0}
-.opsi-lain summary{cursor:pointer;font-weight:600;color:var(--blue);padding:10px 0;min-height:44px;display:flex;align-items:center}
-.banner-belum-lunas{background:#dbeafe;color:#1e40af;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.opsi-lain summary{cursor:pointer;font-weight:600;color:var(--oren);padding:10px 0;min-height:44px;display:flex;align-items:center}
+.banner-belum-lunas{background:#fff1e8;color:#9a3412;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
 body.katalog-publik header,body.katalog-publik nav#nav,body.katalog-publik #bottomNav,body.katalog-publik #drawerBackdrop{display:none!important}
 body.katalog-publik{padding-bottom:12px}
 
@@ -179,16 +180,16 @@ section.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
 .card h3{margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat b{font-size:20px;display:block;color:var(--blue)} .stat span{color:var(--muted);font-size:12px}
+.stat b{font-size:20px;display:block;color:var(--oren)} .stat span{color:var(--muted);font-size:12px}
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:12px;margin:5px 0;font-size:16px;background:#fff;color:var(--ink)}
 label{font-size:13px;color:var(--muted);display:block;margin-top:4px}
 label input,label select{margin-top:4px}
 button{font-family:inherit}
-button.primary{background:var(--blue);color:#fff;border:0;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
+button.primary{background:var(--oren);color:#fff;border:0;padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
 button.secondary{background:#eef2f6;border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--ink)}
 button.danger{background:var(--red);color:#fff;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px}
 button:disabled{opacity:.5;cursor:not-allowed}
-.btn-file{display:inline-block;padding:9px 14px;border-radius:10px;cursor:pointer;background:var(--blue);color:#fff;font-size:14px}
+.btn-file{display:inline-block;padding:9px 14px;border-radius:10px;cursor:pointer;background:var(--oren);color:#fff;font-size:14px}
 .btn-file input{display:none}
 .file-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .file-nama{font-size:13px;color:var(--muted)}
@@ -196,15 +197,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 
-/* --- Hero (salam) + kartu penjualan --- */
-.hero{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;border-radius:0 0 20px 20px;padding:12px 16px;margin:-12px -12px 12px}
-.hero-sub{margin:0;opacity:.92;font-size:15px}
+/* --- Kartu penjualan --- */
 .sale-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sale-label{font-size:13px;color:var(--muted)}
 .sale-big{font-size:28px;font-weight:800;color:var(--ink);line-height:1.15}
 .sale-vs{font-size:13px;color:var(--green);font-weight:600}
 .sale-vs.down{color:var(--red)}
-.sale-ic{width:46px;height:46px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.sale-ic{width:46px;height:46px;border-radius:14px;background:var(--oren-soft);color:var(--oren);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .sale-ic svg{width:22px;height:22px;display:block}
 
 /* --- Tile statistik --- */
@@ -213,14 +212,14 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .tile-ic{font-size:19px;display:block;margin-bottom:2px}
 .tile-ic svg{width:20px;height:20px;display:block;margin:0 auto}
 .tile span{font-size:12px;color:var(--muted);display:block;line-height:1.2}
-.tile b{font-size:17px;display:block;color:var(--blue);margin-top:2px}
+.tile b{font-size:17px;display:block;color:var(--oren);margin-top:2px}
 
 /* --- Grafik 7 hari --- */
 .chart-wrap{display:flex;gap:6px}
 .chart-y{display:flex;flex-direction:column;justify-content:space-between;height:120px;font-size:10px;color:var(--muted);text-align:right;padding:2px 0 16px;flex:none;width:26px}
 .chartbar{flex:1;display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:8px}
 .chartcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-.chartcol .bar{width:72%;background:linear-gradient(180deg,#3b82f6,#2563eb);border-radius:6px 6px 0 0;min-height:3px}
+.chartcol .bar{width:72%;background:#79818f;border-radius:6px 6px 0 0;min-height:3px}
 .chartcol small{font-size:10px;color:var(--muted)}
 
 
@@ -235,7 +234,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .danger svg{width:16px;height:16px;vertical-align:-2px}
 .primary svg{width:17px;height:17px;vertical-align:-3px}
 .btn-file svg{width:16px;height:16px;vertical-align:-2px}
-.pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pill.active{background:var(--oren);color:#fff;border-color:var(--oren)}
 .searchbar{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:0 6px 0 12px}
 .searchbar .sic{font-size:16px;color:var(--muted);flex:none}
 .searchbar .sic svg{width:18px;height:18px;display:block}
@@ -247,16 +246,16 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .prod-row b{font-size:15px}
 .prod-row small{color:var(--muted);font-size:12px}
 .prod-row small.red{color:var(--red);font-weight:600}
-.prod-row small.price{color:var(--blue);font-weight:700;font-size:13px}
-.prod-thumb{width:52px;height:52px;border-radius:12px;background:#dbeafe;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;overflow:hidden}
+.prod-row small.price{color:var(--oren);font-weight:700;font-size:13px}
+.prod-thumb{width:52px;height:52px;border-radius:12px;background:#fff1e8;color:var(--oren);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;overflow:hidden}
 .prod-thumb svg{width:20px;height:20px}
 .prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .kat-thumb{width:28px;height:28px;object-fit:cover;border-radius:6px;vertical-align:middle}
-.qty-add{width:46px;height:46px;font-size:26px;line-height:1;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;flex:none}
+.qty-add{width:46px;height:46px;font-size:26px;line-height:1;border-radius:12px;border:2px solid var(--oren);background:#fff;color:var(--oren);cursor:pointer;flex:none}
 .qty-ctl{display:flex;align-items:center;gap:6px;flex:none}
-.qty-ctl button{width:44px;height:44px;font-size:20px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:var(--blue)}
-.qty-badge{background:var(--blue);color:#fff;min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:10px;font-size:17px}
-.cart-bar{position:sticky;bottom:72px;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;padding:14px 16px;font-size:16px;cursor:pointer;z-index:20;border-radius:16px;margin-top:10px;box-shadow:0 6px 18px rgba(59,130,246,.35)}
+.qty-ctl button{width:44px;height:44px;font-size:20px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:var(--oren)}
+.qty-badge{background:var(--oren);color:#fff;min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:10px;font-size:17px}
+.cart-bar{position:sticky;bottom:72px;justify-content:space-between;align-items:center;background:#36454f;color:#fff;padding:14px 16px;font-size:16px;cursor:pointer;z-index:20;border-radius:16px;margin-top:10px;box-shadow:0 6px 18px rgba(54,69,79,.35)}
 .cart-ic{position:relative;font-size:20px}
 .cart-ic svg{width:20px;height:20px;display:block}
 .cart-badge{position:absolute;top:-9px;right:-11px;min-width:18px;height:18px;border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
@@ -267,12 +266,12 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 /* --- Daftar Transaksi ala Griyo: kelompok per tanggal --- */
 .trx-grup{display:flex;justify-content:space-between;align-items:center;background:#e8eaed;padding:10px 14px;font-weight:700;font-size:14px;margin:12px -14px 0}
 .trx-grup:first-child{margin-top:0}
-.trx-grup-total{color:#3b82f6}
+.trx-grup-total{color:#ed6d26}
 .trx-row{background:#fff;padding:12px 14px;border-bottom:1px solid #e8eaed;cursor:pointer;margin:0 -14px}
-.trx-row:active{background:#eff6ff}
+.trx-row:active{background:#fff1e8}
 .trx-r1,.trx-r2,.trx-r3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .trx-r1{font-size:15px}
-.trx-biru{color:#3b82f6;font-size:17px}
+.trx-biru{color:#ed6d26;font-size:17px}
 .trx-r2{margin-top:4px;font-size:15px}
 .trx-ringkas{color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%;text-align:right}
 .trx-r3{margin-top:4px}
@@ -280,12 +279,12 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .trx-hutang{color:#b45309;font-weight:700}
 .trx-rugi{color:#c5221f;font-weight:700}
 /* --- Detail Transaksi ala Griyo --- */
-.dhead{display:flex;align-items:center;gap:12px;background:#3b82f6;color:#fff;padding:12px 14px;margin:-14px -14px 0;font-size:18px}
+.dhead{display:flex;align-items:center;gap:12px;background:#36454f;color:#fff;padding:12px 14px;margin:-14px -14px 0;font-size:18px}
 .dhead b{flex:1}
 .dhead-btn{background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px 8px}
 .dhead-btn svg{width:17px;height:17px;vertical-align:-3px}
 .dtop{display:flex;justify-content:space-between;gap:10px;background:#f1f3f4;padding:14px;margin:0 -14px}
-.dtop-total{color:#3b82f6;font-size:26px;font-weight:700}
+.dtop-total{color:#ed6d26;font-size:26px;font-weight:700}
 .dkode{display:inline-block;background:#3c4043;color:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
 .ditems{padding:6px 0}
 .ditem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e8eaed;font-size:15px}
@@ -295,7 +294,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .nav-arrow{width:52px;height:52px;border-radius:12px;border:1px solid #dadce0;background:#fff;font-size:26px;color:#137333;cursor:pointer}
 .nav-arrow:disabled{opacity:.35;cursor:default}
 .detail-tabs{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid #dadce0;margin:12px -14px -14px}
-.detail-tab{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--blue);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.detail-tab{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--oren);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .detail-tab span{font-size:20px}
 .detail-tab span svg{width:17px;height:17px}
 .detail-tab.active{font-weight:700}
@@ -332,18 +331,18 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 .payopt{border:2px solid #e2e8f0;border-radius:14px;padding:13px 4px;text-align:center;cursor:pointer;font-size:13px;background:#fff;color:var(--ink)}
 .payopt-ic{font-size:22px;display:block;margin-bottom:3px}
 .payopt-ic svg{width:20px;height:20px}
-.payopt.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700}
+.payopt.sel{border-color:var(--oren);background:var(--oren-soft);color:var(--oren);font-weight:700}
 .tunai-row{display:flex;gap:8px;align-items:center}
 .tunai-row input{flex:1;min-width:0}
 .tunai-row button{flex:none}
 .kembali-row{background:#dcfce7;color:#166534;border-radius:12px;padding:12px 14px;font-weight:700;font-size:17px;margin:10px 0;display:flex;justify-content:space-between}
 .pay-total{text-align:center;margin:14px 0 6px}
 .pay-total .lbl{color:var(--muted);font-size:14px}
-.pay-total .amt{font-size:34px;font-weight:800;color:var(--blue);line-height:1.15}
+.pay-total .amt{font-size:34px;font-weight:800;color:var(--oren);line-height:1.15}
 
 /* --- Login --- */
 .login-wrap{max-width:420px;margin:36px auto 0;text-align:center}
-.login-logo{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px}
+.login-logo{width:68px;height:68px;border-radius:20px;background:#36454f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px}
 .login-wrap h3{font-size:19px}
 .login-wrap p{color:var(--muted);font-size:14px}
 .login-wrap button.primary{width:100%;padding:13px;font-size:16px}
@@ -352,21 +351,21 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 #bottomNav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 #bottomNav button{flex:1;background:none;border:0;padding:8px 0 7px;cursor:pointer;font-size:12px;color:var(--muted)}
 #bottomNav button svg{width:22px;height:22px;display:block;margin:0 auto 2px}
-#bottomNav button.active{color:var(--blue);font-weight:700}
+#bottomNav button.active{color:var(--oren);font-weight:700}
 body.belum-login header,body.belum-login nav#nav,body.belum-login #bottomNav,body.belum-login #drawerBackdrop{display:none!important}
 
 /* --- Dark mode --- */
 body.dark{background:#0f172a;color:#e2e8f0}
 body.dark .card,body.dark nav,body.dark .tile,body.dark .menu-item,body.dark #struk,body.dark #bottomNav,body.dark .prod-row,body.dark .payopt,body.dark .pill,body.dark .searchbar{background:#1e293b;border-color:#334155;color:#e2e8f0}
 body.dark nav#nav button.menu{background:transparent;color:#e2e8f0}
-body.dark nav#nav button.menu.active{background:#3b82f6;color:#fff}
+body.dark nav#nav button.menu.active{background:#ed6d26;color:#fff}
 body.dark input,body.dark select,body.dark textarea{background:#0f172a;color:#e2e8f0;border-color:#334155}
 body.dark button.secondary{background:#334155;color:#e2e8f0}
 body.dark th,body.dark td{border-color:#334155}
 body.dark .stat span,body.dark .prod-row small{color:#94a3b8}
 body.dark .drawer-store{background:#0f172a;border-color:#334155}
-body.dark .payopt.sel{background:#1e3a8a;border-color:#2563eb;color:#bfdbfe}
-body.dark .pill.active{background:#3b82f6;color:#fff}
+body.dark .payopt.sel{background:#7c2d12;border-color:#ed6d26;color:#fed7aa}
+body.dark .pill.active{background:#ed6d26;color:#fff}
 body.dark .sale-big{color:#e2e8f0}
 body.dark .cart-item{border-color:#1e293b}
 body.dark .kembali-row{background:#14532d;color:#bbf7d0}
@@ -377,7 +376,6 @@ body.dark .menu-item{background:#1e293b}
 /* --- Tablet & desktop --- */
 @media (min-width:640px){
   main{padding:16px}
-  .hero{margin:-16px -16px 14px;padding:14px 20px}
   .sale-big{font-size:32px}
   .tiles{gap:10px}
   .tile b{font-size:21px}
@@ -386,7 +384,6 @@ body.dark .menu-item{background:#1e293b}
 }
 @media (min-width:1024px){
   main{padding:20px}
-  .hero{margin:-20px -20px 16px}
   .tiles{gap:12px}
   .tile b{font-size:22px}
   .grid{grid-template-columns:repeat(4,1fr)}
@@ -438,11 +435,11 @@ body.dark .menu-item{background:#1e293b}
   <button class="menu" data-sec="promo" onclick="show('promo',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> Promo &amp; Member</button>
   <button class="menu" data-sec="pengguna" onclick="show('pengguna',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Pengguna &amp; Peran</button>
   <button class="menu" data-sec="pengaturan" onclick="show('pengaturan',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Pengaturan</button>
-  <button class="menu" onclick="tampilInfoModal('Bantuan', 'ZPOS v4-48\nBantuan: lihat PANDUAN di folder proyek atau hubungi pemilik toko.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Bantuan</button>
-  <button class="menu" onclick="tampilInfoModal('Tentang', 'ZPOS v4-48\nSistem Informasi &amp; Kasir Toko.\nDibangun untuk Bos — Mahdi.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Tentang</button>
+  <button class="menu" onclick="tampilInfoModal('Bantuan', 'ZPOS v4-49\nBantuan: lihat PANDUAN di folder proyek atau hubungi pemilik toko.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Bantuan</button>
+  <button class="menu" onclick="tampilInfoModal('Tentang', 'ZPOS v4-49\nSistem Informasi &amp; Kasir Toko.\nDibangun untuk Bos — Mahdi.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Tentang</button>
   <div class="drawer-foot"><div id="drawerSync">Mode Contoh</div><div class="foot-btns"><button class="secondary" onclick="muatUlangManual()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Muat Ulang</button><button class="secondary" onclick="logout()">Keluar</button></div></div>
-  <div class="drawer-store" onclick="bukaProfilToko()"><span class="store-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b id="namaTokoDrawer">ZPOS</b><small id="drawerStoreRole">Kasir • v4-48</small></span><span style="margin-left:auto;color:#94a3b8;font-size:18px">›</span></div>
-  <div class="drawer-ver">ZPOS Kasir • v4-48</div>
+  <div class="drawer-store" onclick="bukaProfilToko()"><span class="store-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b id="namaTokoDrawer">ZPOS</b><small id="drawerStoreRole">Kasir • v4-49</small></span><span style="margin-left:auto;color:#94a3b8;font-size:18px">›</span></div>
+  <div class="drawer-ver">ZPOS Kasir • v4-49</div>
 </nav>
 <main>
 <div id="loading" style="position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:42px;height:42px;display:block"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><b style="font-size:18px">ZPOS</b><span style="color:#6b7280;font-size:14px">Memuat data…</span></div>
@@ -452,8 +449,6 @@ body.dark .menu-item{background:#1e293b}
 <div id="antreanBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(380px,calc(100vw - 40px))"><div class="konfirm-card"><div class="konfirm-judul">Antrean Sinkronisasi</div><div id="antreanIsi" class="konfirm-pesan" style="white-space:pre-line"></div><div class="konfirm-tombol"><button class="secondary" onclick="tutupAntreanOffline()">Tutup</button><button id="antreanCobaLagi" class="primary" onclick="cobaLagiSemuaOffline()">Coba lagi semua</button></div></div></div>
 
 <section id="dashboard" class="active">
-  <div class="hero"><p class="hero-sub" id="heroUser">Halo — selamat berjualan hari ini.</p>
-  </div>
   <div class="card sale-card"><div><span class="sale-label">Penjualan Hari Ini</span><div class="sale-big" id="heroOmzet">Rp0</div><div class="sale-vs" id="heroOmzetVs">—</div></div><div class="sale-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div></div>
   <div class="tiles" id="statTiles"></div>
   <div class="card"><h3>Grafik Penjualan 7 Hari Terakhir</h3><div class="chart-wrap"><div class="chart-y" id="chartY"></div><div id="chart7" style="flex:1;min-width:0"></div></div><div id="analitikBox" style="font-size:13px;color:#6b7280;margin-top:8px"></div></div>
@@ -495,7 +490,7 @@ body.dark .menu-item{background:#1e293b}
     <label>Catatan Internal (tidak tampil di struk) <input id="kasirCatatanInternal" placeholder="Catatan internal kasir"></label>
     </details>
     <input type="hidden" id="kasirBayar" value="">
-    <div id="promoBox" style="font-size:13px;color:#3b82f6;margin:6px 0"></div>
+    <div id="promoBox" style="font-size:13px;color:#ed6d26;margin:6px 0"></div>
     <div id="poinBox" style="font-size:13px;margin:6px 0"></div>
     <div id="cartTotal" style="font-weight:700;margin:10px 0"></div>
     <div class="flex noprint"><button class="primary" id="btnSimpanTrx" onclick="goCheckout()" style="flex:1;padding:14px;font-size:17px">KE PEMBAYARAN ›</button></div>
